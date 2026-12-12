@@ -382,6 +382,10 @@ export default {
     sectionPaused: 'Duraklatıldı %{percent}',
     sectionPausedShort: 'Duraklatıldı',
     sectionQueued: 'Sırada, #{position}',
+    sectionLoudness: 'Ses düzeyi',
+    sectionRatings: 'Deezer puanları',
+    sectionArtistPictures: 'Sanatçı görselleri',
+    sectionAiHelper: 'Yapay zekâ yardımcısı',
     sectionUpgradeCount: {
       one: '{count} şarkı iyileştirilebilir',
       other: '{count} şarkı iyileştirilebilir',

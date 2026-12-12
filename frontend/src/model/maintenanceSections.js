@@ -3,13 +3,26 @@ import { reactive } from 'vue'
 // Which Maintenance sections are unfolded. A per-browser convenience, so it
 // lives in localStorage; without it every section starts closed. The queue
 // board is always shown and never folds.
-export const SECTION_IDS = [
-  'queue',
-  'memory',
-  'library-upgrade',
-  'youtube-upgrade',
-  'low-bitrate',
+// Every section, in page order. The page, the sidebar sub-entries and the
+// phone chips all read this list; `subEntry: false` keeps a section out of
+// the sidebar and the chips (the memory panel has no job to jump to).
+export const SECTIONS = [
+  { id: 'queue', labelKey: 'maintenance.boardTitle', subEntry: true },
+  { id: 'memory', labelKey: 'maintenance.memoryTitle', subEntry: false },
+  { id: 'library-upgrade', labelKey: 'upgrade.title', subEntry: true },
+  { id: 'youtube-upgrade', labelKey: 'youtubeUpgrade.title', subEntry: true },
+  { id: 'low-bitrate', labelKey: 'lowBitrate.title', subEntry: true },
+  { id: 'doctor', labelKey: 'doctor.title', subEntry: true },
+  { id: 'loudness', labelKey: 'maintenance.sectionLoudness', subEntry: true },
+  { id: 'ratings', labelKey: 'maintenance.sectionRatings', subEntry: true },
+  {
+    id: 'artist-pictures',
+    labelKey: 'maintenance.sectionArtistPictures',
+    subEntry: true,
+  },
+  { id: 'ai-helper', labelKey: 'maintenance.sectionAiHelper', subEntry: true },
 ]
+export const SECTION_IDS = SECTIONS.map((section) => section.id)
 
 const STORE_KEY = 'downtify.maintenance.open'
 

@@ -359,6 +359,10 @@ export default {
     sectionPaused: '已暫停 {percent}%',
     sectionPausedShort: '已暫停',
     sectionQueued: '排隊中，第 {position} 位',
+    sectionLoudness: '響度',
+    sectionRatings: '來自 Deezer 的評分',
+    sectionArtistPictures: '藝人圖片',
+    sectionAiHelper: 'AI 助手',
     sectionUpgradeCount: {
       one: '{count} 首歌曲可改善',
       other: '{count} 首歌曲可改善',

@@ -388,6 +388,10 @@ export default {
     sectionPaused: 'Szünetel, {percent}%',
     sectionPausedShort: 'Szünetel',
     sectionQueued: 'Sorban, {position}.',
+    sectionLoudness: 'Hangerő',
+    sectionRatings: 'Értékelések a Deezerből',
+    sectionArtistPictures: 'Előadói képek',
+    sectionAiHelper: 'MI-segéd',
     sectionUpgradeCount: {
       one: '{count} dal javítható',
       other: '{count} dal javítható',

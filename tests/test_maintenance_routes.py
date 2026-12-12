@@ -209,7 +209,7 @@ def test_view_lists_running_waiting_and_other_sources(
     by_key = {r['key']: r for r in body['running']}
     assert by_key['doctor:abc']['heavy'] is True
     assert by_key['doctor:abc']['kind'] == 'doctor_health'
-    assert by_key['doctor:abc']['screen'] == 'Settings'
+    assert by_key['doctor:abc']['screen'] == 'Maintenance'
     assert by_key['wanted:w1']['heavy'] is False
     assert body['waiting'] == [
         {
@@ -234,7 +234,7 @@ def test_view_lists_a_started_run_whose_task_is_not_seen_yet(client, rig):
     assert running['kind'] == 'doctor_formats'
     assert running['title'] == 'Find formats to convert'
     assert running['heavy'] is True
-    assert running['screen'] == 'Settings'
+    assert running['screen'] == 'Maintenance'
     assert running['done'] == 0 and running['total'] == 0
 
 
@@ -2587,6 +2587,67 @@ SECTIONS = {
     'youtube_upgrade': 'youtube-upgrade',
 }
 
+DOCTOR_KINDS = (
+    'doctor_health',
+    'doctor_formats',
+    'doctor_convert',
+    'doctor_broken',
+    'doctor_slskd',
+    'doctor_slskd_clean',
+    'doctor_navidrome',
+    'doctor_dedupe',
+    'doctor_redownload',
+    'doctor_leftovers_clean',
+    'doctor_albums',
+    'doctor_merge',
+    'doctor_playlists',
+)
+
+
+def test_doctor_and_tools_point_to_their_sections(client, rig):
+    from downtify.web import routers  # noqa: F401, PLC0415
+
+    kinds = rig.coord.view()['kinds']
+    expected = {kind: 'doctor' for kind in DOCTOR_KINDS}
+    expected.update(
+        loudness='loudness',
+        ratings='ratings',
+        artist_art_sharpen='artist-pictures',
+    )
+    for kind, section in expected.items():
+        assert kinds[kind]['screen'] == 'Maintenance', kind
+        assert kinds[kind]['section'] == section, kind
+    # A single-song fix stays in the library.
+    assert kinds['replace_audio']['screen'] == 'Library'
+    assert kinds['replace_audio']['section'] == ''
+
+
+def test_view_has_doctor_count(client, rig, monkeypatch):
+    maintenance_routes.forget_section_counts()
+    body = client.get('/api/maintenance').json()
+    assert body['sections']['doctor'] == {'count': None}
+
+    health = {
+        'slskd': {'in_place': False, 'leftovers': 4},
+        'duplicates': {'groups': [{}, {}]},
+        'playlists': {'groups': [{}]},
+        'relinked': {'songs': 9},
+        'navidrome': {'enabled': True, 'duplicates': [{}], 'orphans': [{}, {}]},
+    }
+    monkeypatch.setattr(
+        doctor_routes, '_last', {'health': {'at': 'x', 'result': health}}
+    )
+    maintenance_routes.forget_section_counts()
+    body = client.get('/api/maintenance').json()
+    # 4 slskd leftovers + 2 duplicate groups + 1 playlist group + 3 Navidrome
+    assert body['sections']['doctor'] == {'count': 10}
+
+    health['slskd']['in_place'] = True
+    health['navidrome'] = {'enabled': False}
+    maintenance_routes.forget_section_counts()
+    body = client.get('/api/maintenance').json()
+    assert body['sections']['doctor'] == {'count': 3}
+
 
 def test_moved_jobs_point_to_their_section(client, rig):
     from downtify.web import routers  # noqa: F401, PLC0415
@@ -2598,8 +2659,6 @@ def test_moved_jobs_point_to_their_section(client, rig):
             'screen': 'Maintenance',
             'section': section,
         }, kind
-    # The others have no section.
-    assert kinds['doctor_health']['section'] == ''
     startable = {
         r['kind']: r
         for r in client.get('/api/maintenance').json()['startable']
@@ -2607,7 +2666,6 @@ def test_moved_jobs_point_to_their_section(client, rig):
     for kind, section in SECTIONS.items():
         assert startable[kind]['screen'] == 'Maintenance', kind
         assert startable[kind]['section'] == section, kind
-    assert startable['loudness']['section'] == ''
     assert maintenance_routes._SCREENS['youtube_upgrade'] == 'Maintenance'
 
 
@@ -2625,7 +2683,7 @@ def test_every_view_row_has_a_section(client, rig, monkeypatch):
     by_kind = {r['kind']: r for r in body['running']}
     # Not a board job: no section.
     assert by_kind['wanted']['section'] == ''
-    assert by_kind['doctor_formats']['section'] == ''
+    assert by_kind['doctor_formats']['section'] == 'doctor'
     (wait,) = body['waiting']
     assert wait['section'] == 'library-upgrade'
 
@@ -2654,6 +2712,7 @@ def test_view_has_section_counts(client, rig, monkeypatch, tmp_path):
         'library-upgrade': {'count': None},
         'youtube-upgrade': {'count': None},
         'low-bitrate': {'count': None},
+        'doctor': {'count': None},
     }
 
     store = _youtube_ready(monkeypatch, tmp_path)

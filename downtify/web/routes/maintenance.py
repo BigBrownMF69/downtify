@@ -80,7 +80,7 @@ _SECTIONS = {
 }
 
 #: The Maintenance page's sections that show a count in their header.
-SECTION_IDS = ('library-upgrade', 'youtube-upgrade', 'low-bitrate')
+SECTION_IDS = ('library-upgrade', 'youtube-upgrade', 'low-bitrate', 'doctor')
 #: How long the section counts are kept: the page asks every few seconds.
 SECTION_COUNT_SECONDS = 5.0
 _section_counts: Optional[dict[str, dict[str, Optional[int]]]] = None
@@ -224,6 +224,32 @@ def _low_bitrate_count() -> Optional[int]:
     return low_bitrate.report_total()
 
 
+def _doctor_count() -> Optional[int]:
+    """Problems the Doctor's last health check found, from its stored
+    result (kept in memory: None until a check has run since the server
+    started). It is what the Doctor's own badges add up: slskd leftover
+    files (unless slskd works in place), duplicate-song groups, playlist
+    groups to merge, and Navidrome duplicate and orphan playlists. Songs
+    that were relinked are good news, not problems, so they aren't
+    counted. No new scan."""
+
+    from downtify.web.routes import doctor  # noqa: PLC0415
+
+    health = (doctor._last.get('health') or {}).get('result')
+    if not health:
+        return None
+    slskd = health.get('slskd') or {}
+    leftovers = 0 if slskd.get('in_place') else int(slskd.get('leftovers') or 0)
+    nd = health.get('navidrome') or {}
+    return (
+        leftovers
+        + len((health.get('duplicates') or {}).get('groups') or [])
+        + len((health.get('playlists') or {}).get('groups') or [])
+        + len(nd.get('duplicates') or [])
+        + len(nd.get('orphans') or [])
+    )
+
+
 def _safe_count(read: Any) -> Optional[int]:
     try:
         return read()
@@ -260,6 +286,7 @@ def section_counts(
         'library-upgrade': {'count': _safe_count(_library_upgrade_count)},
         'youtube-upgrade': {'count': _safe_count(_youtube_upgrade_count)},
         'low-bitrate': {'count': _safe_count(_low_bitrate_count)},
+        'doctor': {'count': _safe_count(_doctor_count)},
     }
     _section_counts, _section_counts_at = counts, now
     return counts

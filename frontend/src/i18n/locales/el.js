@@ -396,6 +396,10 @@ export default {
     sectionPaused: 'Σε παύση {percent}%',
     sectionPausedShort: 'Σε παύση',
     sectionQueued: 'Σε αναμονή, #{position}',
+    sectionLoudness: 'Ένταση ήχου',
+    sectionRatings: 'Βαθμολογίες από το Deezer',
+    sectionArtistPictures: 'Εικόνες καλλιτεχνών',
+    sectionAiHelper: 'Βοηθός AI',
     sectionUpgradeCount: {
       one: '{count} τραγούδι μπορεί να βελτιωθεί',
       other: '{count} τραγούδια μπορούν να βελτιωθούν',

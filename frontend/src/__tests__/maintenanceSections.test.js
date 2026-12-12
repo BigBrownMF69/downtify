@@ -223,10 +223,43 @@ describe('maintenanceSections model', () => {
     )
   })
 
+  it('SECTIONS lists every section in page order', async () => {
+    const model = await import('../model/maintenanceSections')
+    const ids = [
+      'queue',
+      'memory',
+      'library-upgrade',
+      'youtube-upgrade',
+      'low-bitrate',
+      'doctor',
+      'loudness',
+      'ratings',
+      'artist-pictures',
+      'ai-helper',
+    ]
+    expect(model.SECTION_IDS).toEqual(ids)
+    expect(model.SECTIONS.map((s) => s.id)).toEqual(ids)
+    expect(model.SECTIONS.filter((s) => !s.subEntry).map((s) => s.id)).toEqual([
+      'memory',
+    ])
+    expect(model.SECTIONS.find((s) => s.id === 'queue').labelKey).toBe(
+      'maintenance.boardTitle'
+    )
+    expect(model.SECTIONS.find((s) => s.id === 'doctor').labelKey).toBe(
+      'doctor.title'
+    )
+  })
+
+  it('#doctor opens the doctor section', async () => {
+    const model = await import('../model/maintenanceSections')
+    expect(model.openFromHash('#doctor')).toBe('doctor')
+    expect(model.isOpen('doctor')).toBe(true)
+  })
+
   it('unknown id is ignored', async () => {
     const model = await import('../model/maintenanceSections')
-    expect(model.openFromHash('#doctor')).toBeNull()
-    expect(model.isOpen('doctor')).toBe(false)
+    expect(model.openFromHash('#nothing')).toBeNull()
+    expect(model.isOpen('nothing')).toBe(false)
     expect(model.openFromHash('#low-bitrate')).toBe('low-bitrate')
     expect(model.isOpen('low-bitrate')).toBe(true)
     expect(model.openFromHash('#queue')).toBe('queue')

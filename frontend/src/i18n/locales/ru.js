@@ -424,6 +424,10 @@ export default {
     sectionPaused: 'На паузе: {percent}%',
     sectionPausedShort: 'На паузе',
     sectionQueued: 'В очереди, №{position}',
+    sectionLoudness: 'Громкость',
+    sectionRatings: 'Оценки из Deezer',
+    sectionArtistPictures: 'Изображения исполнителей',
+    sectionAiHelper: 'ИИ-помощник',
     sectionUpgradeCount: {
       one: '{count} песню можно улучшить',
       few: '{count} песни можно улучшить',

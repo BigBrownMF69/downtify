@@ -2966,9 +2966,10 @@ def _register_kinds() -> None:
             jobs.JobSpec(
                 kind,
                 title,
-                'Settings',
+                'Maintenance',
                 'doctor',
                 title,
+                section='doctor',
                 build=_when_free(build),
                 **extra,
             )

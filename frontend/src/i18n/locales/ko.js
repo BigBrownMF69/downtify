@@ -378,6 +378,10 @@ export default {
     sectionPaused: '일시 중지됨 {percent}%',
     sectionPausedShort: '일시 중지됨',
     sectionQueued: '대기 중, {position}번째',
+    sectionLoudness: '음량',
+    sectionRatings: 'Deezer 별점',
+    sectionArtistPictures: '아티스트 사진',
+    sectionAiHelper: 'AI 도우미',
     sectionUpgradeCount: {
       one: '개선할 수 있는 노래 {count}곡',
       other: '개선할 수 있는 노래 {count}곡',

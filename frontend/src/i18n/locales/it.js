@@ -397,6 +397,10 @@ export default {
     sectionPaused: 'In pausa {percent}%',
     sectionPausedShort: 'In pausa',
     sectionQueued: 'In coda, n. {position}',
+    sectionLoudness: 'Volume',
+    sectionRatings: 'Valutazioni da Deezer',
+    sectionArtistPictures: 'Immagini degli artisti',
+    sectionAiHelper: 'Assistente IA',
     sectionUpgradeCount: {
       one: '{count} brano può essere migliorato',
       other: '{count} brani possono essere migliorati',

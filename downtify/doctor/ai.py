@@ -1,6 +1,6 @@
 """The Doctor's AI helper: an MCP server an AI assistant connects to.
 
-An admin starts it in Settings > Doctor > AI helper when they want an
+An admin starts it in Maintenance > AI helper when they want an
 assistant (Claude Code, Claude Desktop, any MCP client) to help clean up
 the library, and stops it when they are done. While it runs, the
 assistant can read what the Doctor found, run a health check, compare
@@ -277,8 +277,8 @@ Work like this:
    recommend and why. Ask when the user's wishes are unclear: what
    "official" or "the one to keep" means can depend on them.
 3. Record each decision with a suggest_* tool and a short reason
-   written for the user. Suggestions show in Downtify under Settings >
-   Doctor > AI helper as the Doctor's usual cards (covers, players,
+   written for the user. Suggestions show in Downtify under
+   Maintenance > AI helper as the Doctor's usual cards (covers, players,
    counts), where the user presses Apply.
 4. Only call apply_suggestions when get_overview says you may
    (ai_can_apply) AND the user clearly agreed in this chat to exactly
@@ -647,7 +647,7 @@ async def _suggest(args: dict[str, Any], decision: str) -> dict[str, Any]:
         'decision': decision,
         'keeper': data['keeper'] if decision == 'merge' else None,
         'note': (
-            'Shown in Downtify under Settings > Doctor > AI helper, '
+            'Shown in Downtify under Maintenance > AI helper, '
             'waiting for Apply.'
         ),
     }
@@ -696,7 +696,7 @@ async def tool_apply_suggestions(args: dict[str, Any]) -> dict[str, Any]:
     if not helper.can_apply:
         raise ToolError(
             'Applying from the chat is switched off in Downtify. Ask the '
-            'user to press Apply under Settings > Doctor > AI helper (or '
+            'user to press Apply under Maintenance > AI helper (or '
             'to switch on "Let the assistant apply what you agree to in '
             'the chat").'
         )

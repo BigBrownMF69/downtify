@@ -381,6 +381,10 @@ export default {
     sectionPaused: 'На пауза {percent}%',
     sectionPausedShort: 'На пауза',
     sectionQueued: 'На опашката, №{position}',
+    sectionLoudness: 'Сила на звука',
+    sectionRatings: 'Оценки от Deezer',
+    sectionArtistPictures: 'Снимки на изпълнители',
+    sectionAiHelper: 'AI помощник',
     sectionUpgradeCount: {
       one: '{count} песен може да се подобри',
       other: '{count} песни могат да се подобрят',

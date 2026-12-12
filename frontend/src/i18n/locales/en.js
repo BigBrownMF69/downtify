@@ -376,6 +376,10 @@ export default {
     sectionPaused: 'Paused {percent}%',
     sectionPausedShort: 'Paused',
     sectionQueued: 'Queued, #{position}',
+    sectionLoudness: 'Loudness',
+    sectionRatings: 'Ratings from Deezer',
+    sectionArtistPictures: 'Artist pictures',
+    sectionAiHelper: 'AI helper',
     sectionUpgradeCount: {
       one: '{count} song can be improved',
       other: '{count} songs can be improved',
