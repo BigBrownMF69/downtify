@@ -399,6 +399,14 @@ export default {
     sectionLoudness: 'Ένταση ήχου',
     sectionRatings: 'Βαθμολογίες από το Deezer',
     sectionArtistPictures: 'Εικόνες καλλιτεχνών',
+    sharpenHint:
+      'Αντικαθιστά μικρές, κενές ή λάθος σχήματος φωτογραφίες και banner καλλιτεχνών με σαφώς πιο ευκρινείς, όταν κάποια από τις υπηρεσίες του καλλιτέχνη έχει. Εικόνες που επιλέξατε ή ανεβάσατε εσείς δεν πειράζονται ποτέ.',
+    sharpenLast: 'Τελευταία εκτέλεση: {when} · {state}',
+    sharpenNever: 'Δεν έχει εκτελεστεί ακόμα.',
+    sharpenNow: 'Όξυνση τώρα',
+    sharpenDaily: 'Εκτελείται αυτόματα μία φορά την ημέρα.',
+    settingOn: 'Ενεργό',
+    settingOff: 'Ανενεργό',
     sectionAiHelper: 'Βοηθός AI',
     sectionUpgradeCount: {
       one: '{count} τραγούδι μπορεί να βελτιωθεί',
@@ -2575,6 +2583,9 @@ export default {
     ratingsMovedHint:
       'Η βαθμολόγηση των τραγουδιών σου από το Deezer έχει πλέον δικό της πλαίσιο στη σελίδα Συντήρηση, δίπλα στις άλλες εργασίες βιβλιοθήκης.',
     ratingsOpenMaintenance: 'Άνοιγμα Συντήρησης',
+    loudnessMoved: 'Μεταφέρθηκε στη Συντήρηση',
+    loudnessMovedHint:
+      'Η μέτρηση της έντασης της βιβλιοθήκης σας έχει πλέον δική της ενότητα στη σελίδα Συντήρηση, δίπλα στις άλλες εργασίες βιβλιοθήκης.',
     ratingsRepeat: 'Επανάληψη',
     ratingsRepeatOff: 'Ανενεργό',
     ratingsRepeatDaily: 'Κάθε μέρα',

@@ -391,6 +391,14 @@ export default {
     sectionLoudness: 'Hangerő',
     sectionRatings: 'Értékelések a Deezerből',
     sectionArtistPictures: 'Előadói képek',
+    sharpenHint:
+      'Lecseréli a kicsi, üres vagy rossz alakú előadófotókat és -bannereket egyértelműen élesebbre, ha az előadó valamelyik szolgáltatásánál van ilyen. A saját magad által választott vagy feltöltött képekhez soha nem nyúl.',
+    sharpenLast: 'Utolsó futás: {when} · {state}',
+    sharpenNever: 'Még nem futott.',
+    sharpenNow: 'Élesítés most',
+    sharpenDaily: 'Naponta egyszer magától fut.',
+    settingOn: 'Be',
+    settingOff: 'Ki',
     sectionAiHelper: 'MI-segéd',
     sectionUpgradeCount: {
       one: '{count} dal javítható',
@@ -2543,6 +2551,9 @@ export default {
     ratingsMovedHint:
       'A dalok Deezer alapú értékelésének most saját panelje van a Karbantartás oldalon, a többi könyvtári feladat mellett.',
     ratingsOpenMaintenance: 'Karbantartás megnyitása',
+    loudnessMoved: 'Átkerült a Karbantartásba',
+    loudnessMovedHint:
+      'A könyvtár hangerejének mérése mostantól külön szakaszt kapott a Karbantartás oldalon, a többi könyvtári feladat mellett.',
     ratingsRepeat: 'Ismétlés',
     ratingsRepeatOff: 'Ki',
     ratingsRepeatDaily: 'Naponta',

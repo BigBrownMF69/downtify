@@ -427,6 +427,14 @@ export default {
     sectionLoudness: 'Громкость',
     sectionRatings: 'Оценки из Deezer',
     sectionArtistPictures: 'Изображения исполнителей',
+    sharpenHint:
+      'Заменяет маленькие, пустые или неправильной формы фото и баннеры исполнителей на заметно более чёткие, если они есть в одном из сервисов исполнителя. Картинки, которые вы выбрали или загрузили сами, не трогаются никогда.',
+    sharpenLast: 'Последний запуск: {when} · {state}',
+    sharpenNever: 'Ещё не запускалось.',
+    sharpenNow: 'Улучшить сейчас',
+    sharpenDaily: 'Запускается само раз в сутки.',
+    settingOn: 'Вкл.',
+    settingOff: 'Выкл.',
     sectionAiHelper: 'ИИ-помощник',
     sectionUpgradeCount: {
       one: '{count} песню можно улучшить',
@@ -2871,6 +2879,9 @@ export default {
     ratingsMovedHint:
       'Оценки песен по Deezer теперь находятся на отдельной панели страницы «Обслуживание», рядом с другими задачами библиотеки.',
     ratingsOpenMaintenance: 'Открыть Обслуживание',
+    loudnessMoved: 'Перенесено в Обслуживание',
+    loudnessMovedHint:
+      'Измерение громкости библиотеки теперь имеет собственный раздел на странице «Обслуживание», рядом с другими задачами библиотеки.',
     ratingsRepeat: 'Повторять',
     ratingsRepeatOff: 'Выкл.',
     ratingsRepeatDaily: 'Каждый день',

@@ -385,6 +385,14 @@ export default {
     sectionLoudness: 'Ses düzeyi',
     sectionRatings: 'Deezer puanları',
     sectionArtistPictures: 'Sanatçı görselleri',
+    sharpenHint:
+      'Küçük, boş veya yanlış biçimli sanatçı fotoğraflarını ve afişlerini, sanatçının hizmetlerinden birinde belirgin biçimde daha keskin biri varsa onunla değiştirir. Kendi seçtiğin veya yüklediğin görsellere asla dokunulmaz.',
+    sharpenLast: 'Son çalışma: {when} · {state}',
+    sharpenNever: 'Henüz çalışmadı.',
+    sharpenNow: 'Şimdi keskinleştir',
+    sharpenDaily: 'Günde bir kez kendiliğinden çalışır.',
+    settingOn: 'Açık',
+    settingOff: 'Kapalı',
     sectionAiHelper: 'Yapay zekâ yardımcısı',
     sectionUpgradeCount: {
       one: '{count} şarkı iyileştirilebilir',
@@ -2518,6 +2526,9 @@ export default {
     ratingsMovedHint:
       'Şarkılarını Deezer ile puanlama artık Bakım sayfasında, diğer kitaplık işlerinin yanında kendi panelinde.',
     ratingsOpenMaintenance: 'Bakım’ı aç',
+    loudnessMoved: 'Bakım’a taşındı',
+    loudnessMovedHint:
+      'Kitaplığının ses düzeyi ölçümü artık Bakım sayfasında, diğer kitaplık işlerinin yanında kendi bölümüne sahip.',
     ratingsRepeat: 'Tekrarla',
     ratingsRepeatOff: 'Kapalı',
     ratingsRepeatDaily: 'Her gün',

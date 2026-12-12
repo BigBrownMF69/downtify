@@ -384,6 +384,14 @@ export default {
     sectionLoudness: 'Сила на звука',
     sectionRatings: 'Оценки от Deezer',
     sectionArtistPictures: 'Снимки на изпълнители',
+    sharpenHint:
+      'Заменя малки, празни или с грешна форма снимки и банери на изпълнители с ясно по-рязки, когато някоя от услугите на изпълнителя има такива. Снимки, които сте избрали или качили сами, никога не се пипат.',
+    sharpenLast: 'Последно изпълнение: {when} · {state}',
+    sharpenNever: 'Все още не е изпълнявано.',
+    sharpenNow: 'Изостри сега',
+    sharpenDaily: 'Изпълнява се само веднъж на ден.',
+    settingOn: 'Включено',
+    settingOff: 'Изключено',
     sectionAiHelper: 'AI помощник',
     sectionUpgradeCount: {
       one: '{count} песен може да се подобри',
@@ -2515,6 +2523,9 @@ export default {
     ratingsMovedHint:
       'Оценяването на песните от Deezer вече има собствен панел на страницата Поддръжка, до другите задачи с библиотеката.',
     ratingsOpenMaintenance: 'Отвори Поддръжка',
+    loudnessMoved: 'Преместено в Поддръжка',
+    loudnessMovedHint:
+      'Измерването на силата на звука в библиотеката ви вече има собствена секция на страницата Поддръжка, до другите задачи за библиотеката.',
     ratingsRepeat: 'Повтаряне',
     ratingsRepeatOff: 'Изключено',
     ratingsRepeatDaily: 'Всеки ден',

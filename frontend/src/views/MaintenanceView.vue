@@ -149,8 +149,6 @@
           <component :is="section.component" />
         </MaintenanceSection>
 
-        <RatingsPanel />
-
         <RecentList :history="view.history" />
       </template>
     </template>
@@ -170,7 +168,6 @@ import MaintenanceSection from '/src/components/maintenance/MaintenanceSection.v
 import SlskdSettingsLine from '/src/components/maintenance/SlskdSettingsLine.vue'
 import MemoryPanel from '/src/components/maintenance/MemoryPanel.vue'
 import QueueBoard from '/src/components/maintenance/QueueBoard.vue'
-import RatingsPanel from '/src/components/maintenance/RatingsPanel.vue'
 import RecentList from '/src/components/maintenance/RecentList.vue'
 import UiButton from '/src/components/ui/UiButton.vue'
 import UiEmpty from '/src/components/ui/UiEmpty.vue'
@@ -218,6 +215,15 @@ const LowBitrateSection = defineAsyncComponent(
 const DoctorChecks = defineAsyncComponent(
   () => import('/src/components/maintenance/sections/DoctorChecks.vue')
 )
+const LoudnessSection = defineAsyncComponent(
+  () => import('/src/components/maintenance/sections/LoudnessSection.vue')
+)
+const RatingsPanel = defineAsyncComponent(
+  () => import('/src/components/maintenance/RatingsPanel.vue')
+)
+const ArtistPicturesSection = defineAsyncComponent(
+  () => import('/src/components/maintenance/sections/ArtistPicturesSection.vue')
+)
 const AiHelperSection = defineAsyncComponent(
   () => import('/src/components/maintenance/sections/AiHelperSection.vue')
 )
@@ -247,6 +253,21 @@ const sections = [
     title: 'doctor.title',
     component: DoctorChecks,
     count: 'maintenance.sectionDoctorCount',
+  },
+  {
+    id: 'loudness',
+    title: 'maintenance.sectionLoudness',
+    component: LoudnessSection,
+  },
+  {
+    id: 'ratings',
+    title: 'maintenance.sectionRatings',
+    component: RatingsPanel,
+  },
+  {
+    id: 'artist-pictures',
+    title: 'maintenance.sectionArtistPictures',
+    component: ArtistPicturesSection,
   },
   // Always the last section: not a job, a helper that is on or off.
   {

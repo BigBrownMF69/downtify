@@ -399,6 +399,14 @@ export default {
     sectionLoudness: 'Lautstärke',
     sectionRatings: 'Bewertungen von Deezer',
     sectionArtistPictures: 'Künstlerbilder',
+    sharpenHint:
+      'Ersetzt kleine, leere oder falsch geformte Künstlerfotos und -banner durch deutlich schärfere, wenn einer der Dienste des Künstlers eines hat. Bilder, die du selbst gewählt oder hochgeladen hast, bleiben unberührt.',
+    sharpenLast: 'Letzter Lauf: {when} · {state}',
+    sharpenNever: 'Es ist noch nicht gelaufen.',
+    sharpenNow: 'Jetzt schärfen',
+    sharpenDaily: 'Läuft von selbst einmal am Tag.',
+    settingOn: 'An',
+    settingOff: 'Aus',
     sectionAiHelper: 'KI-Helfer',
     sectionUpgradeCount: {
       one: '{count} Song lässt sich verbessern',
@@ -2596,6 +2604,9 @@ export default {
     ratingsMovedHint:
       'Das Bewerten deiner Songs über Deezer hat jetzt einen eigenen Bereich auf der Seite Wartung, neben den anderen Bibliotheksaufgaben.',
     ratingsOpenMaintenance: 'Wartung öffnen',
+    loudnessMoved: 'In die Wartung verschoben',
+    loudnessMovedHint:
+      'Die Lautheitsmessung deiner Bibliothek hat jetzt einen eigenen Abschnitt auf der Wartungsseite, neben den anderen Bibliotheksaufgaben.',
     ratingsRepeat: 'Wiederholen',
     ratingsRepeatOff: 'Aus',
     ratingsRepeatDaily: 'Jeden Tag',

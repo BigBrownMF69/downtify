@@ -395,6 +395,14 @@ export default {
     sectionLoudness: 'Volumen',
     sectionRatings: 'Valoraciones de Deezer',
     sectionArtistPictures: 'Imágenes de artistas',
+    sharpenHint:
+      'Cambia las fotos y los banners de artista pequeños, en blanco o con una forma incorrecta por otros claramente más nítidos cuando uno de los servicios del artista los tiene. Las imágenes que elegiste o subiste tú nunca se tocan.',
+    sharpenLast: 'Última ejecución: {when} · {state}',
+    sharpenNever: 'Aún no se ha ejecutado.',
+    sharpenNow: 'Mejorar ahora',
+    sharpenDaily: 'Se ejecuta solo una vez al día.',
+    settingOn: 'Activado',
+    settingOff: 'Desactivado',
     sectionAiHelper: 'Asistente de IA',
     sectionUpgradeCount: {
       one: '{count} canción se puede mejorar',
@@ -2560,6 +2568,9 @@ export default {
     ratingsMovedHint:
       'Valorar tus canciones con Deezer ahora tiene su propio panel en la página Mantenimiento, junto a las demás tareas de la biblioteca.',
     ratingsOpenMaintenance: 'Abrir Mantenimiento',
+    loudnessMoved: 'Movido a Mantenimiento',
+    loudnessMovedHint:
+      'La medición del volumen de tu biblioteca ahora tiene su propia sección en la página Mantenimiento, junto a las otras tareas de la biblioteca.',
     ratingsRepeat: 'Repetir',
     ratingsRepeatOff: 'Desactivado',
     ratingsRepeatDaily: 'Cada día',

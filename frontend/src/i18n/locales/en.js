@@ -379,6 +379,14 @@ export default {
     sectionLoudness: 'Loudness',
     sectionRatings: 'Ratings from Deezer',
     sectionArtistPictures: 'Artist pictures',
+    sharpenHint:
+      'Swaps small, blank or wrongly shaped artist photos and banners for a clearly sharper one when one of the artist’s services has it. Pictures you picked or uploaded yourself are never touched.',
+    sharpenLast: 'Last run: {when} · {state}',
+    sharpenNever: 'It hasn’t run yet.',
+    sharpenNow: 'Sharpen now',
+    sharpenDaily: 'Runs by itself once a day.',
+    settingOn: 'On',
+    settingOff: 'Off',
     sectionAiHelper: 'AI helper',
     sectionUpgradeCount: {
       one: '{count} song can be improved',
@@ -2545,6 +2553,9 @@ export default {
     ratingsMovedHint:
       'Rating your songs from Deezer now has its own panel on the Maintenance page, beside the other library jobs.',
     ratingsOpenMaintenance: 'Open Maintenance',
+    loudnessMoved: 'Moved to Maintenance',
+    loudnessMovedHint:
+      'Measuring the loudness of your library now has its own section on the Maintenance page, beside the other library jobs.',
     ratingsRepeat: 'Repeat',
     ratingsRepeatOff: 'Off',
     ratingsRepeatDaily: 'Every day',

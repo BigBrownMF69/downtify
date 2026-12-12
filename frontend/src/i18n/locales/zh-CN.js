@@ -355,6 +355,14 @@ export default {
     sectionLoudness: '响度',
     sectionRatings: '来自 Deezer 的评分',
     sectionArtistPictures: '艺术家图片',
+    sharpenHint:
+      '当艺人的某个服务有明显更清晰的图片时，用它替换过小、空白或形状不对的艺人照片和横幅。你自己选择或上传的图片绝不会被改动。',
+    sharpenLast: '上次运行：{when} · {state}',
+    sharpenNever: '尚未运行过。',
+    sharpenNow: '立即优化',
+    sharpenDaily: '每天自动运行一次。',
+    settingOn: '开',
+    settingOff: '关',
     sectionAiHelper: 'AI 助手',
     sectionUpgradeCount: {
       one: '{count} 首歌曲可改进',
@@ -2366,6 +2374,9 @@ export default {
     ratingsMovedHint:
       '用 Deezer 给歌曲评分现在在维护页面有自己的面板，与其他资料库任务放在一起。',
     ratingsOpenMaintenance: '打开维护',
+    loudnessMoved: '已移到维护',
+    loudnessMovedHint:
+      '测量音乐库响度现在在维护页面有了自己的部分，位于其他音乐库任务旁边。',
     ratingsRepeat: '重复',
     ratingsRepeatOff: '关闭',
     ratingsRepeatDaily: '每天',

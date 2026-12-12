@@ -399,6 +399,14 @@ export default {
     sectionLoudness: 'Volume sonore',
     sectionRatings: 'Notes de Deezer',
     sectionArtistPictures: "Images d'artistes",
+    sharpenHint:
+      "Remplace les photos et bannières d'artiste petites, vides ou de mauvaise forme par d'autres nettement plus nettes quand l'un des services de l'artiste en a. Les images que vous avez choisies ou envoyées vous-même ne sont jamais touchées.",
+    sharpenLast: 'Dernière exécution : {when} · {state}',
+    sharpenNever: "Elle ne s'est pas encore exécutée.",
+    sharpenNow: 'Affiner maintenant',
+    sharpenDaily: "S'exécute seule une fois par jour.",
+    settingOn: 'Activé',
+    settingOff: 'Désactivé',
     sectionAiHelper: 'Assistant IA',
     sectionUpgradeCount: {
       one: '{count} titre peut être amélioré',
@@ -2583,6 +2591,9 @@ export default {
     ratingsMovedHint:
       'Noter vos morceaux avec Deezer a maintenant son propre panneau sur la page Maintenance, à côté des autres tâches de la bibliothèque.',
     ratingsOpenMaintenance: 'Ouvrir Maintenance',
+    loudnessMoved: 'Déplacé dans Maintenance',
+    loudnessMovedHint:
+      'La mesure du volume sonore de votre bibliothèque a maintenant sa propre section sur la page Maintenance, à côté des autres tâches de la bibliothèque.',
     ratingsRepeat: 'Répéter',
     ratingsRepeatOff: 'Désactivé',
     ratingsRepeatDaily: 'Tous les jours',

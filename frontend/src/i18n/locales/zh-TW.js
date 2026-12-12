@@ -362,6 +362,14 @@ export default {
     sectionLoudness: '響度',
     sectionRatings: '來自 Deezer 的評分',
     sectionArtistPictures: '藝人圖片',
+    sharpenHint:
+      '當藝人的某個服務有明顯更清晰的圖片時，用它取代過小、空白或形狀不對的藝人照片和橫幅。你自己選擇或上傳的圖片絕不會被更動。',
+    sharpenLast: '上次執行：{when} · {state}',
+    sharpenNever: '尚未執行過。',
+    sharpenNow: '立即優化',
+    sharpenDaily: '每天自動執行一次。',
+    settingOn: '開',
+    settingOff: '關',
     sectionAiHelper: 'AI 助手',
     sectionUpgradeCount: {
       one: '{count} 首歌曲可改善',
@@ -2394,6 +2402,9 @@ export default {
     ratingsMovedHint:
       '用 Deezer 為歌曲評分現在在維護頁面有自己的面板，與其他資料庫工作放在一起。',
     ratingsOpenMaintenance: '開啟維護',
+    loudnessMoved: '已移到維護',
+    loudnessMovedHint:
+      '測量音樂庫響度現在在維護頁面有了自己的區塊，位於其他音樂庫任務旁邊。',
     ratingsRepeat: '重複',
     ratingsRepeatOff: '關閉',
     ratingsRepeatDaily: '每天',

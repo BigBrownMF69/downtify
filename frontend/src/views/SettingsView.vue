@@ -138,6 +138,24 @@
               </SettingRow>
             </SettingGroup>
             <NormalizationSettings />
+            <SettingGroup
+              v-if="auth.isAdmin.value"
+              :title="t('maintenance.sectionLoudness')"
+            >
+              <SettingRow
+                :label="t('settings.loudnessMoved')"
+                :description="t('settings.loudnessMovedHint')"
+              >
+                <UiButton
+                  variant="ghost"
+                  size="sm"
+                  :to="{ name: 'Maintenance', hash: '#loudness' }"
+                  icon-right="arrow-up-right"
+                >
+                  {{ t('settings.ratingsOpenMaintenance') }}
+                </UiButton>
+              </SettingRow>
+            </SettingGroup>
             <SettingGroup :title="t('settings.playlistsGroup')">
               <SettingRow
                 :label="t('settings.showPublicPlaylists')"
@@ -1213,7 +1231,7 @@
                 <UiButton
                   variant="ghost"
                   size="sm"
-                  :to="{ name: 'Maintenance' }"
+                  :to="{ name: 'Maintenance', hash: '#ratings' }"
                   icon-right="arrow-up-right"
                 >
                   {{ t('settings.ratingsOpenMaintenance') }}

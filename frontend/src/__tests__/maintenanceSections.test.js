@@ -350,6 +350,9 @@ describe('Maintenance page sections', () => {
       'youtube-upgrade',
       'low-bitrate',
       'doctor',
+      'loudness',
+      'ratings',
+      'artist-pictures',
       'ai-helper',
     ])
     // The queue board comes first, and stays unfolded.
