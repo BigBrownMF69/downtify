@@ -403,7 +403,7 @@ export default {
     sharpenHint:
       'Sostituisce foto e banner degli artisti piccoli, vuoti o dalla forma sbagliata con altri nettamente più nitidi, quando uno dei servizi dell’artista li ha. Le immagini che hai scelto o caricato tu non vengono mai toccate.',
     sharpenLast: 'Ultima esecuzione: {when} · {state}',
-    sharpenNever: 'Non è ancora stato eseguito.',
+    sharpenNever: 'Nessuna esecuzione nell’elenco recente.',
     sharpenNow: 'Migliora ora',
     sharpenDaily: 'Si avvia da solo una volta al giorno.',
     settingOn: 'Attivo',
@@ -2640,6 +2640,9 @@ export default {
     loudnessMoved: 'Spostato in Manutenzione',
     loudnessMovedHint:
       'La misurazione del volume della tua libreria ora ha una sezione tutta sua nella pagina Manutenzione, accanto alle altre attività della libreria.',
+    doctorMoved: 'Spostato in Manutenzione',
+    doctorMovedHint:
+      'Il controllo dei problemi della tua libreria (duplicati, avanzi, brani danneggiati) ora è la sezione Diagnostica nella pagina Manutenzione, accanto alle altre attività della libreria.',
     ratingsRepeat: 'Ripeti',
     ratingsRepeatOff: 'Mai',
     ratingsRepeatDaily: 'Ogni giorno',
@@ -3951,7 +3954,7 @@ export default {
     keeps: 'Mantenuta',
     ai: {
       hint: 'Lascia che un assistente IA come Claude esamini con te i risultati della Diagnostica. Digli a parole tue cosa vuoi: spiega ogni gruppo e suggerisce cosa fare, e tu decidi.',
-      helper: 'Assistente IA',
+      status: 'Stato',
       offHint:
         'Disattivato. Avvialo quando vuoi aiuto. Si ferma da solo dopo 2 ore di inattività e quando Downtify si riavvia.',
       connected:

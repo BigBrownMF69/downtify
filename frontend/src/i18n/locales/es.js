@@ -398,7 +398,7 @@ export default {
     sharpenHint:
       'Cambia las fotos y los banners de artista pequeños, en blanco o con una forma incorrecta por otros claramente más nítidos cuando uno de los servicios del artista los tiene. Las imágenes que elegiste o subiste tú nunca se tocan.',
     sharpenLast: 'Última ejecución: {when} · {state}',
-    sharpenNever: 'Aún no se ha ejecutado.',
+    sharpenNever: 'Ninguna ejecución en la lista de recientes.',
     sharpenNow: 'Mejorar ahora',
     sharpenDaily: 'Se ejecuta solo una vez al día.',
     settingOn: 'Activado',
@@ -2573,6 +2573,9 @@ export default {
     loudnessMoved: 'Movido a Mantenimiento',
     loudnessMovedHint:
       'La medición del volumen de tu biblioteca ahora tiene su propia sección en la página Mantenimiento, junto a las otras tareas de la biblioteca.',
+    doctorMoved: 'Movido a Mantenimiento',
+    doctorMovedHint:
+      'La revisión de problemas de tu biblioteca (duplicados, restos, canciones dañadas) ahora es la sección Doctor de la página Mantenimiento, junto a las otras tareas de la biblioteca.',
     ratingsRepeat: 'Repetir',
     ratingsRepeatOff: 'Desactivado',
     ratingsRepeatDaily: 'Cada día',
@@ -3956,7 +3959,7 @@ export default {
     keeps: 'Se conserva',
     ai: {
       hint: 'Deja que un asistente de IA como Claude revise contigo lo que encontró el Doctor. Dile con palabras sencillas lo que quieres: explica cada grupo y sugiere qué hacer, y tú decides.',
-      helper: 'Asistente de IA',
+      status: 'Estado',
       offHint:
         'Apagado. Inícialo cuando quieras ayuda. Se detiene solo tras 2 horas sin uso y cuando Downtify se reinicia.',
       connected:

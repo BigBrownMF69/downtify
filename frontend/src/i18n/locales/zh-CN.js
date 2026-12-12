@@ -358,7 +358,7 @@ export default {
     sharpenHint:
       '当艺人的某个服务有明显更清晰的图片时，用它替换过小、空白或形状不对的艺人照片和横幅。你自己选择或上传的图片绝不会被改动。',
     sharpenLast: '上次运行：{when} · {state}',
-    sharpenNever: '尚未运行过。',
+    sharpenNever: '最近列表中没有运行记录。',
     sharpenNow: '立即优化',
     sharpenDaily: '每天自动运行一次。',
     settingOn: '开',
@@ -2379,6 +2379,9 @@ export default {
     loudnessMoved: '已移到维护',
     loudnessMovedHint:
       '测量音乐库响度现在在维护页面有了自己的部分，位于其他音乐库任务旁边。',
+    doctorMoved: '已移到维护',
+    doctorMovedHint:
+      '检查音乐库中的问题（重复、残留文件、损坏的歌曲）现在是维护页面上的“医生”部分，位于其他音乐库任务旁边。',
     ratingsRepeat: '重复',
     ratingsRepeatOff: '关闭',
     ratingsRepeatDaily: '每天',
@@ -3656,7 +3659,7 @@ export default {
     keeps: '保留',
     ai: {
       hint: '让 Claude 等 AI 助手和你一起查看 Doctor 发现的问题。用平常的话告诉它你想要什么：它会解释每一组并给出建议，由你来决定。',
-      helper: 'AI 助手',
+      status: '状态',
       offHint:
         '已关闭。需要帮助时再启动。2 小时无人使用或 Downtify 重启时会自动停止。',
       connected: '已开启 · {client} 已连接 · {minutes} 分钟无人使用后停止',

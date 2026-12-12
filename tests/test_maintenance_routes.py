@@ -2623,6 +2623,18 @@ def test_doctor_and_tools_point_to_their_sections(client, rig):
     assert kinds['replace_audio']['section'] == ''
 
 
+def test_running_rows_say_which_are_hand_fixes(client, rig):
+    # The page opens a section for a run that starts, but not for each
+    # fix asked for by hand (an AI helper apply queues one per song).
+    from downtify.web import routers  # noqa: F401, PLC0415
+
+    assert maintenance_routes._hand_fix('doctor_merge') is True
+    assert maintenance_routes._hand_fix('doctor_playlists') is True
+    assert maintenance_routes._hand_fix('replace_audio') is True
+    assert maintenance_routes._hand_fix('doctor_health') is False
+    assert maintenance_routes._hand_fix('no_such_kind') is False
+
+
 def test_view_has_doctor_count(client, rig, monkeypatch):
     maintenance_routes.forget_section_counts()
     body = client.get('/api/maintenance').json()
@@ -2714,7 +2726,12 @@ def test_view_has_section_counts(client, rig, monkeypatch, tmp_path):
         'youtube-upgrade': {'count': None},
         'low-bitrate': {'count': None},
         'doctor': {'count': None},
-        'ai-helper': {'running': False},
+        'ai-helper': {
+            'running': False,
+            'waiting': 0,
+            'doctor_busy': False,
+            'stale': [],
+        },
     }
 
     store = _youtube_ready(monkeypatch, tmp_path)
@@ -2747,14 +2764,50 @@ def test_view_says_whether_the_ai_helper_is_on(client, rig, monkeypatch):
     monkeypatch.setattr(doctor_ai, 'helper', fresh)
     maintenance_routes.forget_section_counts()
     body = client.get('/api/maintenance').json()
-    assert body['sections']['ai-helper'] == {'running': False}
+    assert body['sections']['ai-helper']['running'] is False
     # On: read fresh, not from the cached counts.
     fresh.start()
     body = client.get('/api/maintenance').json()
-    assert body['sections']['ai-helper'] == {'running': True}
+    assert body['sections']['ai-helper']['running'] is True
     fresh.stop()
     body = client.get('/api/maintenance').json()
-    assert body['sections']['ai-helper'] == {'running': False}
+    assert body['sections']['ai-helper']['running'] is False
+
+
+def test_view_has_the_doctor_state_the_ai_helper_needs(
+    client, rig, monkeypatch
+):
+    # The AI helper section follows the Doctor through this view: its
+    # job running, the sections out of date, and the suggestions
+    # waiting. All read fresh, never from the cached counts.
+    fresh = doctor_ai.Helper()
+    monkeypatch.setattr(doctor_ai, 'helper', fresh)
+    monkeypatch.setattr(doctor_routes, '_job', {})
+    monkeypatch.setattr(doctor_routes, '_stale', set())
+    maintenance_routes.forget_section_counts()
+    body = client.get('/api/maintenance').json()
+    helper = body['sections']['ai-helper']
+    assert helper['doctor_busy'] is False
+    assert helper['stale'] == []
+    assert helper['waiting'] == 0
+
+    doctor_routes._job['state'] = 'running'
+    doctor_routes._stale.update({'playlists', 'duplicates'})
+    fresh.suggestions.append({'id': 'a', 'state': 'waiting', 'paths': []})
+    fresh.suggestions.append({'id': 'b', 'state': 'applied', 'paths': []})
+    body = client.get('/api/maintenance').json()
+    helper = body['sections']['ai-helper']
+    assert helper['doctor_busy'] is True
+    assert helper['stale'] == ['duplicates', 'playlists']
+    assert helper['waiting'] == 1
+
+    # A re-check cleared them: the next read says so.
+    doctor_routes._job['state'] = 'done'
+    doctor_routes._stale.clear()
+    body = client.get('/api/maintenance').json()
+    helper = body['sections']['ai-helper']
+    assert helper['doctor_busy'] is False
+    assert helper['stale'] == []
 
 
 def test_section_counts_are_kept_a_few_seconds(client, rig, monkeypatch):

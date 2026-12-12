@@ -394,7 +394,7 @@ export default {
     sharpenHint:
       'Lecseréli a kicsi, üres vagy rossz alakú előadófotókat és -bannereket egyértelműen élesebbre, ha az előadó valamelyik szolgáltatásánál van ilyen. A saját magad által választott vagy feltöltött képekhez soha nem nyúl.',
     sharpenLast: 'Utolsó futás: {when} · {state}',
-    sharpenNever: 'Még nem futott.',
+    sharpenNever: 'Nincs futás a legutóbbiak listájában.',
     sharpenNow: 'Élesítés most',
     sharpenDaily: 'Naponta egyszer magától fut.',
     settingOn: 'Be',
@@ -2556,6 +2556,9 @@ export default {
     loudnessMoved: 'Átkerült a Karbantartásba',
     loudnessMovedHint:
       'A könyvtár hangerejének mérése mostantól külön szakaszt kapott a Karbantartás oldalon, a többi könyvtári feladat mellett.',
+    doctorMoved: 'Átkerült a Karbantartásba',
+    doctorMovedHint:
+      'A könyvtár hibáinak keresése (duplikátumok, maradványok, sérült dalok) mostantól a Doktor szakasz a Karbantartás oldalon, a többi könyvtári feladat mellett.',
     ratingsRepeat: 'Ismétlés',
     ratingsRepeatOff: 'Ki',
     ratingsRepeatDaily: 'Naponta',
@@ -3938,7 +3941,7 @@ export default {
     keeps: 'Megmarad',
     ai: {
       hint: 'Egy MI-asszisztens, például Claude, átnézheti veled, amit a Doctor talált. Mondd el egyszerűen, mit szeretnél: elmagyarázza az egyes csoportokat és javasol, a döntés a tiéd.',
-      helper: 'MI-segéd',
+      status: 'Állapot',
       offHint:
         'Kikapcsolva. Indítsd el, ha segítség kell. Magától leáll 2 óra használaton kívüli idő után, és amikor a Downtify újraindul.',
       connected:

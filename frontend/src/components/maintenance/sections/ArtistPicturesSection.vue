@@ -46,7 +46,11 @@
         <span class="text-fg" data-banners>{{ onOff(banners) }}</span>
       </span>
       <RouterLink
-        :to="{ name: 'Settings', params: { section: 'files' } }"
+        :to="{
+          name: 'Settings',
+          params: { section: 'files' },
+          hash: '#artist-photos',
+        }"
         class="text-accent underline"
         >{{ t('maintenance.editInSettings') }}</RouterLink
       >

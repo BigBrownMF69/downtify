@@ -47,15 +47,17 @@ vi.mock('/src/model/auth', async () => {
   const { ref } = await import('vue')
   return { useAuth: () => ({ isAdmin: ref(true) }) }
 })
-const page = vi.hoisted(() => ({ view: null }))
+// One page view for every component, as the real model keeps; a test
+// sets `page.view.value` to play the next poll.
+const page = vi.hoisted(() => ({ view: null, load: null }))
 vi.mock('/src/model/maintenance', async () => {
   const { ref } = await import('vue')
   return {
     useMaintenance: () => ({
-      view: ref(page.view),
+      view: page.view,
       loading: ref(false),
       failed: ref(false),
-      load: () => {},
+      load: (...args) => page.load(...args),
     }),
     isWaiting: () => false,
     notifyWaiting: () => {},
@@ -190,6 +192,19 @@ function renderRoot(render) {
   return root
 }
 
+// The real component at `path`, built for the browser, for this test.
+function useReal(path) {
+  vi.doMock(path, async () => {
+    const { default: actual } = await vi.importActual(path)
+    const { default: source } = await import(`${path}?raw`)
+    // A real module to defineAsyncComponent, which takes its default.
+    return { __esModule: true, default: forClient(actual, source) }
+  })
+}
+// The real AI helper instead of its stub.
+const useRealHelper = () =>
+  useReal('/src/components/maintenance/doctor/AiHelper.vue')
+
 // Let pending promises (and the async section bodies) settle.
 async function settle() {
   await new Promise((resolve) => setTimeout(resolve, 0))
@@ -227,7 +242,7 @@ function pageView(sections = {}) {
 }
 
 async function mountPage(view) {
-  page.view = view
+  page.view.value = view
   const { default: component } = await import('../views/MaintenanceView.vue')
   const root = renderRoot(() => h(forClient(component, viewSource)))
   await settle()
@@ -250,8 +265,14 @@ function stubApi() {
 
 beforeEach(() => {
   vi.stubGlobal('localStorage', fakeStorage())
+  page.view = Vue.ref(null)
+  page.load = vi.fn()
   vi.resetModules()
   vi.doMock('/src/components/maintenance/MaintenanceSection.vue', clientSection)
+  vi.doMock('/src/components/maintenance/doctor/AiHelper.vue', () =>
+    stubs.element('ai-helper')
+  )
+  vi.doUnmock('/src/components/maintenance/sections/AiHelperSection.vue')
   stubApi()
 })
 
@@ -284,11 +305,11 @@ describe('the Doctor on the Maintenance page', () => {
     renderRoot(() => h(forClient(component, checksSource)))
     await settle()
     expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(1)
-    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(1)
     doctorChanged()
     await settle()
     expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(2)
-    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(2)
+    // The helper's suggestions come with the page's view, not from here.
+    expect(mocks.api.doctorAiStatus).not.toHaveBeenCalled()
     // Unmounted, it stops listening.
     app.unmount()
     app = null
@@ -298,25 +319,63 @@ describe('the Doctor on the Maintenance page', () => {
   })
 
   it('the Doctor says when the AI helper has suggestions waiting', async () => {
-    mocks.api.doctorAiStatus = vi.fn(async () => ({
-      data: {
-        running: true,
-        suggestions: [
-          { id: 1, state: 'waiting' },
-          { id: 2, state: 'waiting' },
-          { id: 3, state: 'applied' },
-        ],
-      },
-    }))
+    page.view.value = pageView({
+      'ai-helper': { running: true, waiting: 2 },
+    })
     const { default: component } =
       await import('../components/maintenance/sections/DoctorChecks.vue')
     const root = renderRoot(() => h(forClient(component, checksSource)))
     await settle()
-    const [line] = findAll(
-      root,
-      (n) => n.props?.['data-ai-waiting'] !== undefined
+    const line = () =>
+      findAll(root, (n) => n.props?.['data-ai-waiting'] !== undefined)[0]
+    expect(textOf(line())).toContain('The AI helper has 2 suggestions')
+    // The next poll of the page: all handled, so the line goes.
+    page.view.value = pageView({
+      'ai-helper': { running: true, waiting: 0 },
+    })
+    await settle()
+    expect(line()).toBeUndefined()
+    expect(mocks.api.doctorAiStatus).not.toHaveBeenCalled()
+  })
+
+  it('a Doctor closed during a read starts no new poll', async () => {
+    let answer
+    mocks.api.doctorStatus = vi.fn(
+      () => new Promise((resolve) => (answer = resolve))
     )
-    expect(textOf(line)).toContain('The AI helper has 2 suggestions')
+    vi.useFakeTimers()
+    const { default: component } =
+      await import('../components/maintenance/sections/DoctorChecks.vue')
+    renderRoot(() => h(forClient(component, checksSource)))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(1)
+    // Closed while the read is on its way; it comes back afterwards.
+    app.unmount()
+    app = null
+    answer({
+      data: { job: null, stale: [], last: {}, holding_queue: false },
+    })
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(1)
+  })
+
+  it('an AI helper closed during a read starts no new poll', async () => {
+    useRealHelper()
+    let answer
+    mocks.api.doctorAiStatus = vi.fn(
+      () => new Promise((resolve) => (answer = resolve))
+    )
+    vi.useFakeTimers()
+    const { default: component } =
+      await import('../components/maintenance/doctor/AiHelper.vue')
+    renderRoot(() => h(component))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(1)
+    app.unmount()
+    app = null
+    answer({ data: { running: true, suggestions: [] } })
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(1)
   })
 
   it('the Doctor body has no second "Doctor" title', async () => {
@@ -343,15 +402,7 @@ describe('the Doctor on the Maintenance page', () => {
   })
 
   it('the AI helper section has no inner fold', async () => {
-    // The real helper, inside its section body.
-    vi.doMock('/src/components/maintenance/doctor/AiHelper.vue', async () => {
-      const { default: actual } = await vi.importActual(
-        '/src/components/maintenance/doctor/AiHelper.vue'
-      )
-      const { default: source } =
-        await import('/src/components/maintenance/doctor/AiHelper.vue?raw')
-      return { default: forClient(actual, source) }
-    })
+    useRealHelper()
     const { default: component } =
       await import('../components/maintenance/sections/AiHelperSection.vue')
     const root = renderRoot(() => h(forClient(component, helperSource)))
@@ -361,21 +412,51 @@ describe('the Doctor on the Maintenance page', () => {
       findAll(root, (n) => n.props?.['aria-expanded'] !== undefined)
     ).toEqual([])
     expect(textOf(root)).toContain('Let an AI assistant')
-    vi.doMock('/src/components/maintenance/doctor/AiHelper.vue', () =>
-      stubs.element('ai-helper')
+    // No row repeats the section's title ("AI helper") under it.
+    const labels = findAll(root, (n) => n.tag === 'setting-row').map(
+      (n) => n.props.label
     )
+    expect(labels).not.toContain('AI helper')
   })
 
   it('closed AI helper section does not poll', async () => {
+    useRealHelper()
+    useReal('/src/components/maintenance/sections/AiHelperSection.vue')
     const { section } = await mountPage(pageView())
-    vi.useFakeTimers()
+    const { setOpen } = await import('../model/maintenanceSections')
+    // Only the timers are faked: the body's code still loads when opened.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     expect(section('ai-helper')).toBeTruthy()
     await vi.advanceTimersByTimeAsync(60_000)
     expect(mocks.api.doctorAiStatus).not.toHaveBeenCalled()
+
+    // Open: it reads, then polls (every 30 s while the helper is off).
+    setOpen('ai-helper', true)
+    await vi.waitFor(() =>
+      expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(1)
+    )
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(2)
+
+    // Closed while a poll is on its way: it comes back, and that's all.
+    let answer
+    mocks.api.doctorAiStatus.mockImplementation(
+      () => new Promise((resolve) => (answer = resolve))
+    )
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(3)
+    setOpen('ai-helper', false)
+    await Vue.nextTick()
+    answer({ data: { running: false, suggestions: [] } })
+    await vi.advanceTimersByTimeAsync(120_000)
+    expect(mocks.api.doctorAiStatus).toHaveBeenCalledTimes(3)
     expect(mocks.api.doctorStatus).not.toHaveBeenCalled()
   })
 
   it('AI helper section signals the Doctor on apply', async () => {
+    page.view.value = pageView({
+      'ai-helper': { running: false, doctor_busy: false, stale: ['playlists'] },
+    })
     const { default: component } =
       await import('../components/maintenance/sections/AiHelperSection.vue')
     const { onDoctorChanged } = await import('../model/doctorEvents')
@@ -384,15 +465,41 @@ describe('the Doctor on the Maintenance page', () => {
     const root = renderRoot(() => h(forClient(component, helperSource)))
     await settle()
     const [helper] = findAll(root, (n) => n.tag === 'ai-helper')
-    // The Doctor's state, passed down to the helper.
-    expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(1)
+    // The Doctor's state, from the page's view, passed down to the helper.
     expect(helper.props.stale).toEqual(['playlists'])
     expect(helper.props.busy).toBe(false)
     helper.props.onApplied()
     await settle()
     expect(changed).toHaveBeenCalledTimes(1)
-    expect(mocks.api.doctorStatus).toHaveBeenCalledTimes(2)
+    // The page's view is read again at once (the job it started).
+    expect(page.load).toHaveBeenCalledTimes(1)
+    expect(mocks.api.doctorStatus).not.toHaveBeenCalled()
     stop()
+  })
+
+  it('AI helper follows the Doctor as the page polls', async () => {
+    const helperState = (state) =>
+      pageView({ 'ai-helper': { running: true, waiting: 1, ...state } })
+    // Just applied: the Doctor's job runs.
+    page.view.value = helperState({ doctor_busy: true, stale: [] })
+    const { default: component } =
+      await import('../components/maintenance/sections/AiHelperSection.vue')
+    const root = renderRoot(() => h(forClient(component, helperSource)))
+    await settle()
+    const helper = () => findAll(root, (n) => n.tag === 'ai-helper')[0]
+    expect(helper().props.busy).toBe(true)
+    // The job left the line (done or failed): Apply works again.
+    page.view.value = helperState({ doctor_busy: false, stale: [] })
+    await settle()
+    expect(helper().props.busy).toBe(false)
+    // A repair put duplicates out of date; a re-check cleared it.
+    page.view.value = helperState({ doctor_busy: false, stale: ['duplicates'] })
+    await settle()
+    expect(helper().props.stale).toEqual(['duplicates'])
+    page.view.value = helperState({ doctor_busy: false, stale: [] })
+    await settle()
+    expect(helper().props.stale).toEqual([])
+    expect(mocks.api.doctorStatus).not.toHaveBeenCalled()
   })
 
   it('doctor header shows its count', async () => {

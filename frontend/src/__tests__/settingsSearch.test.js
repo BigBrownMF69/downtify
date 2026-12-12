@@ -87,8 +87,11 @@ describe('parseSettingsSources', () => {
     const keys = found.map((e) => e.label.key)
     expect(found.length).toBeGreaterThan(150)
     expect(keys).toContain('settings.theme')
-    // The Doctor lives on the Maintenance page now, not in Settings.
-    expect(keys).not.toContain('doctor.title')
+    // The Doctor lives on the Maintenance page now: Settings keeps only a
+    // row that says where it went, found by its name.
+    const doctor = found.filter((e) => e.label.key === 'doctor.title')
+    expect(doctor.map((e) => e.section)).toEqual(['library'])
+    expect(keys).toContain('settings.doctorMoved')
     expect(keys).not.toContain('doctor.runCheckup')
     expect(new Set(found.map((e) => e.section)).size).toBeGreaterThan(10)
   })

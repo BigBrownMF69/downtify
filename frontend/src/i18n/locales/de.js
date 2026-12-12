@@ -402,7 +402,7 @@ export default {
     sharpenHint:
       'Ersetzt kleine, leere oder falsch geformte Künstlerfotos und -banner durch deutlich schärfere, wenn einer der Dienste des Künstlers eines hat. Bilder, die du selbst gewählt oder hochgeladen hast, bleiben unberührt.',
     sharpenLast: 'Letzter Lauf: {when} · {state}',
-    sharpenNever: 'Es ist noch nicht gelaufen.',
+    sharpenNever: 'Kein Lauf in der Liste der letzten Läufe.',
     sharpenNow: 'Jetzt schärfen',
     sharpenDaily: 'Läuft von selbst einmal am Tag.',
     settingOn: 'An',
@@ -2609,6 +2609,9 @@ export default {
     loudnessMoved: 'In die Wartung verschoben',
     loudnessMovedHint:
       'Die Lautheitsmessung deiner Bibliothek hat jetzt einen eigenen Abschnitt auf der Wartungsseite, neben den anderen Bibliotheksaufgaben.',
+    doctorMoved: 'In die Wartung verschoben',
+    doctorMovedHint:
+      'Die Prüfung deiner Bibliothek auf Probleme (Duplikate, Reste, kaputte Songs) ist jetzt der Abschnitt Doktor auf der Wartungsseite, neben den anderen Bibliotheksaufgaben.',
     ratingsRepeat: 'Wiederholen',
     ratingsRepeatOff: 'Aus',
     ratingsRepeatDaily: 'Jeden Tag',
@@ -3997,7 +4000,7 @@ export default {
     keeps: 'Bleibt',
     ai: {
       hint: 'Lass einen KI-Assistenten wie Claude die Funde des Doctors mit dir durchgehen. Sag ihm in einfachen Worten, was du willst: Er erklärt jede Gruppe und schlägt vor, was zu tun ist, und du entscheidest.',
-      helper: 'KI-Helfer',
+      status: 'Status',
       offHint:
         'Aus. Starte ihn, wenn du Hilfe möchtest. Er stoppt von selbst nach 2 Stunden ohne Nutzung und wenn Downtify neu startet.',
       connected:

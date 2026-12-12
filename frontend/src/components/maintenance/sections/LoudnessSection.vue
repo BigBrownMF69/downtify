@@ -44,11 +44,14 @@
 <script setup>
 // The loudness analysis, moved here from Settings → General (volume
 // normalization). It polls every 3 s while an analysis runs, and stops
-// when the section closes.
-import { onMounted, onUnmounted, ref } from 'vue'
+// when the section closes. A run that starts or ends elsewhere (the queue
+// board, the schedule, a turn in line) shows in the page's view first:
+// the body reads again then, so it agrees with the header.
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import UiButton from '/src/components/ui/UiButton.vue'
 import API from '/src/model/api'
-import { applyUnlessWaiting } from '/src/model/maintenance'
+import { applyUnlessWaiting, useMaintenance } from '/src/model/maintenance'
+import { sectionStatus } from '/src/model/maintenanceSections'
 import { useAuth } from '/src/model/auth'
 import { useI18n } from '/src/i18n'
 
@@ -88,6 +91,13 @@ async function control(action) {
   }
   schedule()
 }
+const { view } = useMaintenance()
+watch(
+  () => sectionStatus(view.value, 'loudness')?.state,
+  () => {
+    if (!unmounted) refresh()
+  }
+)
 onMounted(refresh)
 onUnmounted(() => {
   unmounted = true

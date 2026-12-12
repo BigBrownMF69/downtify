@@ -852,7 +852,11 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 
 import API from '/src/model/api'
-import { applyUnlessWaiting, startedBody } from '/src/model/maintenance'
+import {
+  applyUnlessWaiting,
+  startedBody,
+  useMaintenance,
+} from '/src/model/maintenance'
 import { onDoctorChanged } from '/src/model/doctorEvents'
 import { useI18n } from '/src/i18n'
 import { useUi } from '/src/model/ui'
@@ -925,6 +929,9 @@ const decisions = reactive({})
 const playlistKind = ref('all')
 const applied = ref(null)
 let timer = null
+// Closed (the section folded): a read still on its way arms no new timer
+// and starts no follow-up check.
+let unmounted = false
 
 const busy = computed(() => job.value?.state === 'running')
 const runningKind = computed(() => (busy.value ? job.value.kind : ''))
@@ -1301,7 +1308,11 @@ function applyJob(current) {
   }
   // A repair changes what the health check found: look again, once the
   // repair's own result is on screen.
-  if (fresh && ['merge', 'playlists', 'navidrome'].includes(current.kind)) {
+  if (
+    fresh &&
+    !unmounted &&
+    ['merge', 'playlists', 'navidrome'].includes(current.kind)
+  ) {
     setTimeout(runHealth, 0)
   }
 }
@@ -1336,6 +1347,7 @@ async function refresh() {
 
 function schedule() {
   clearTimeout(timer)
+  if (unmounted) return
   timer = setTimeout(refresh, busy.value ? 1500 : 10000)
 }
 
@@ -1555,31 +1567,19 @@ async function repairNavidrome() {
 }
 
 // The AI helper's suggestions still waiting for Apply or Dismiss (it has
-// its own section): read on open and when the helper changed something,
-// never polled from here.
-const aiWaiting = ref(0)
-async function readAiWaiting() {
-  try {
-    const { data } = await API.doctorAiStatus()
-    aiWaiting.value = (data?.suggestions || []).filter(
-      (s) => s.state === 'waiting'
-    ).length
-  } catch {
-    // The line just stays as it was.
-  }
-}
+// its own section): counted in the page's view, which the page reads
+// every 3 s, so never read from here.
+const { view: maintenanceView } = useMaintenance()
+const aiWaiting = computed(
+  () => maintenanceView.value?.sections?.['ai-helper']?.waiting || 0
+)
 
 // The AI helper applied a suggestion: what the Doctor found changed.
-const stopListening = onDoctorChanged(() => {
-  refresh()
-  readAiWaiting()
-})
+const stopListening = onDoctorChanged(refresh)
 
-onMounted(() => {
-  refresh()
-  readAiWaiting()
-})
+onMounted(refresh)
 onBeforeUnmount(() => {
+  unmounted = true
   clearTimeout(timer)
   stopListening()
 })

@@ -4,7 +4,7 @@
     <p class="px-5 py-4 text-[13px] text-pretty text-muted">
       {{ t('doctor.ai.hint') }}
     </p>
-    <SettingRow :label="t('doctor.ai.helper')" :description="runningText">
+    <SettingRow :label="t('doctor.ai.status')" :description="runningText">
       <UiButton
         :variant="status.running ? 'secondary' : 'primary'"
         :icon="status.running ? 'x' : 'sparkle'"
@@ -146,7 +146,6 @@ import API from '/src/model/api'
 import { useI18n } from '/src/i18n'
 import { useUi } from '/src/model/ui'
 import { connectionSnippet, helperUrl } from '/src/lib/doctorAi'
-import UiBadge from '/src/components/ui/UiBadge.vue'
 import UiButton from '/src/components/ui/UiButton.vue'
 import UiSegmented from '/src/components/ui/UiSegmented.vue'
 import UiSwitch from '/src/components/ui/UiSwitch.vue'
@@ -169,6 +168,8 @@ const switching = ref(false)
 const applying = ref(false)
 const client = ref('code')
 let timer = 0
+// Closed (the section folded): a read still on its way arms no new timer.
+let unmounted = false
 
 const suggestions = computed(() => status.value.suggestions || [])
 // Each kind of suggestion and the Doctor section whose findings it
@@ -230,12 +231,6 @@ const snippet = computed(() =>
   connectionSnippet(client.value, url.value, status.value.key)
 )
 
-function stateTone(state) {
-  if (state === 'applied') return 'accent'
-  if (state === 'failed') return 'danger'
-  return 'neutral'
-}
-
 function errorOf(err) {
   const detail = err?.response?.data?.detail
   if (detail?.message) return detail.message
@@ -276,7 +271,7 @@ async function refresh() {
         s.state === 'applied' &&
         before.find((b) => b.id === s.id && b.state !== 'applied')
     )
-    if (done) emit('applied')
+    if (done && !unmounted) emit('applied')
   } catch {
     // The next poll tries again.
   }
@@ -284,6 +279,7 @@ async function refresh() {
 
 function schedule() {
   clearTimeout(timer)
+  if (unmounted) return
   // Quick while the helper runs (suggestions arrive from the chat).
   timer = setTimeout(
     async () => {
@@ -354,5 +350,8 @@ onMounted(async () => {
   await refresh()
   schedule()
 })
-onBeforeUnmount(() => clearTimeout(timer))
+onBeforeUnmount(() => {
+  unmounted = true
+  clearTimeout(timer)
+})
 </script>

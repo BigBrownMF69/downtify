@@ -382,7 +382,7 @@ export default {
     sharpenHint:
       'Swaps small, blank or wrongly shaped artist photos and banners for a clearly sharper one when one of the artist’s services has it. Pictures you picked or uploaded yourself are never touched.',
     sharpenLast: 'Last run: {when} · {state}',
-    sharpenNever: 'It hasn’t run yet.',
+    sharpenNever: 'No run in the recent list.',
     sharpenNow: 'Sharpen now',
     sharpenDaily: 'Runs by itself once a day.',
     settingOn: 'On',
@@ -2558,6 +2558,9 @@ export default {
     loudnessMoved: 'Moved to Maintenance',
     loudnessMovedHint:
       'Measuring the loudness of your library now has its own section on the Maintenance page, beside the other library jobs.',
+    doctorMoved: 'Moved to Maintenance',
+    doctorMovedHint:
+      'Checking your library for problems (duplicates, leftovers, broken songs) is now the Doctor section on the Maintenance page, beside the other library jobs.',
     ratingsRepeat: 'Repeat',
     ratingsRepeatOff: 'Off',
     ratingsRepeatDaily: 'Every day',
@@ -3849,7 +3852,7 @@ export default {
     keeps: 'Kept',
     ai: {
       hint: 'Let an AI assistant such as Claude go through the Doctor’s findings with you. Tell it in plain words what you want: it explains each group and suggests what to do, and you decide.',
-      helper: 'AI helper',
+      status: 'Status',
       offHint:
         'Off. Start it when you want help. It stops by itself after 2 hours without use, and when Downtify restarts.',
       connected:

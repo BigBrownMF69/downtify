@@ -402,7 +402,7 @@ export default {
     sharpenHint:
       "Remplace les photos et bannières d'artiste petites, vides ou de mauvaise forme par d'autres nettement plus nettes quand l'un des services de l'artiste en a. Les images que vous avez choisies ou envoyées vous-même ne sont jamais touchées.",
     sharpenLast: 'Dernière exécution : {when} · {state}',
-    sharpenNever: "Elle ne s'est pas encore exécutée.",
+    sharpenNever: 'Aucune exécution dans la liste récente.',
     sharpenNow: 'Affiner maintenant',
     sharpenDaily: "S'exécute seule une fois par jour.",
     settingOn: 'Activé',
@@ -2596,6 +2596,9 @@ export default {
     loudnessMoved: 'Déplacé dans Maintenance',
     loudnessMovedHint:
       'La mesure du volume sonore de votre bibliothèque a maintenant sa propre section sur la page Maintenance, à côté des autres tâches de la bibliothèque.',
+    doctorMoved: 'Déplacé dans Maintenance',
+    doctorMovedHint:
+      'La recherche de problèmes dans votre bibliothèque (doublons, restes, morceaux abîmés) est maintenant la section Docteur de la page Maintenance, à côté des autres tâches de la bibliothèque.',
     ratingsRepeat: 'Répéter',
     ratingsRepeatOff: 'Désactivé',
     ratingsRepeatDaily: 'Tous les jours',
@@ -3976,7 +3979,7 @@ export default {
     keeps: 'Gardé',
     ai: {
       hint: 'Laissez un assistant IA comme Claude passer en revue avec vous ce que le Docteur a trouvé. Dites-lui simplement ce que vous voulez : il explique chaque groupe et propose quoi faire, et c’est vous qui décidez.',
-      helper: 'Assistant IA',
+      status: 'État',
       offHint:
         'Désactivé. Lancez-le quand vous voulez de l’aide. Il s’arrête tout seul après 2 heures sans utilisation et au redémarrage de Downtify.',
       connected:

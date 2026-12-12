@@ -285,6 +285,17 @@ describe('maintenanceSections model', () => {
     expect(model.isOpen('youtube-upgrade')).toBe(true)
   })
 
+  it('hand fixes do not open their section', async () => {
+    const model = await import('../model/maintenanceSections')
+    model.autoOpen([
+      { section: 'doctor', key: 'run:m1', run_id: 'm1', hand_fix: true },
+      { section: 'doctor', key: 'run:m2', run_id: 'm2', hand_fix: true },
+    ])
+    expect(model.isOpen('doctor')).toBe(false)
+    model.autoOpen([{ section: 'doctor', key: 'run:h1', run_id: 'h1' }])
+    expect(model.isOpen('doctor')).toBe(true)
+  })
+
   it('one run opens its section once, under either of its keys', async () => {
     const model = await import('../model/maintenanceSections')
     // Started, its task not seen yet; then under the task's own key.

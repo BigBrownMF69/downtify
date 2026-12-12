@@ -5,31 +5,22 @@
 <script setup>
 // The Doctor's AI helper, in its own Maintenance section. It needs the
 // Doctor's state (a job running, sections out of date after a repair):
-// read once on open and after each applied suggestion, which also tells
-// the Doctor section to read again.
-import { onMounted, ref } from 'vue'
+// it comes with the page's view (GET /api/maintenance, read every 3 s), so
+// it follows a job that ends or a re-check without a poller of its own.
+// An applied suggestion tells the Doctor section, and reads the view again.
+import { computed } from 'vue'
 
 import AiHelper from '/src/components/maintenance/doctor/AiHelper.vue'
-import API from '/src/model/api'
 import { doctorChanged } from '/src/model/doctorEvents'
+import { useMaintenance } from '/src/model/maintenance'
 
-const busy = ref(false)
-const stale = ref([])
-
-async function readDoctor() {
-  try {
-    const { data } = await API.doctorStatus()
-    busy.value = data?.job?.state === 'running'
-    stale.value = data?.stale || []
-  } catch {
-    // Kept as they were: the server checks again on Apply.
-  }
-}
+const { view, load } = useMaintenance()
+const doctor = computed(() => view.value?.sections?.['ai-helper'] || {})
+const busy = computed(() => Boolean(doctor.value.doctor_busy))
+const stale = computed(() => doctor.value.stale || [])
 
 function applied() {
   doctorChanged()
-  readDoctor()
+  load()
 }
-
-onMounted(readDoctor)
 </script>

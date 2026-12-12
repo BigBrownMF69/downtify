@@ -784,6 +784,7 @@
               <!-- Saved once, the first time an artist's page is opened;
                    the artist edit modal can always pick either by hand. -->
               <SettingRow
+                id="artist-photos"
                 :label="t('settings.artistCover')"
                 :description="t('settings.artistCoverHint')"
               >
@@ -1301,6 +1302,21 @@
                 </p>
               </SettingRow>
             </SettingGroup>
+            <SettingGroup v-if="auth.isAdmin.value" :title="t('doctor.title')">
+              <SettingRow
+                :label="t('settings.doctorMoved')"
+                :description="t('settings.doctorMovedHint')"
+              >
+                <UiButton
+                  variant="ghost"
+                  size="sm"
+                  :to="{ name: 'Maintenance', hash: '#doctor' }"
+                  icon-right="arrow-up-right"
+                >
+                  {{ t('settings.ratingsOpenMaintenance') }}
+                </UiButton>
+              </SettingRow>
+            </SettingGroup>
             <SettingGroup
               :title="t('settings.primaryLibrary')"
               :description="t('settings.primaryLibraryHint')"
@@ -1478,7 +1494,7 @@
 
 <script setup>
 import GlobalQueueControl from '/src/components/queue/GlobalQueueControl.vue'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import SettingsSearch from '/src/components/settings/SettingsSearch.vue'
 import { findSettingTarget } from '/src/lib/settingsSearch'
@@ -1780,6 +1796,29 @@ async function goToSetting(item) {
     await new Promise((resolve) => setTimeout(resolve, 80))
   }
 }
+
+// A link to one setting (#artist-photos, from Maintenance → Artist
+// pictures): scroll to it and light it up like a search result, once its
+// section has loaded.
+async function goToAnchor(hash) {
+  const id = String(hash || '').replace(/^#/, '')
+  if (!id) return
+  const run = ++finding
+  const started = Date.now()
+  while (run === finding && Date.now() - started < 4000) {
+    // Waits first: the router's own scroll to the top comes after mount.
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      target.classList.add('setting-found')
+      setTimeout(() => target.classList.remove('setting-found'), 2000)
+      return
+    }
+  }
+}
+onMounted(() => goToAnchor(route.hash))
+watch(() => route.hash, goToAnchor)
 
 function needsValue(value) {
   return String(value ?? '').trim() ? '' : t('settings.required')

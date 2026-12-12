@@ -388,7 +388,7 @@ export default {
     sharpenHint:
       'Küçük, boş veya yanlış biçimli sanatçı fotoğraflarını ve afişlerini, sanatçının hizmetlerinden birinde belirgin biçimde daha keskin biri varsa onunla değiştirir. Kendi seçtiğin veya yüklediğin görsellere asla dokunulmaz.',
     sharpenLast: 'Son çalışma: {when} · {state}',
-    sharpenNever: 'Henüz çalışmadı.',
+    sharpenNever: 'Son çalışmalar listesinde yok.',
     sharpenNow: 'Şimdi keskinleştir',
     sharpenDaily: 'Günde bir kez kendiliğinden çalışır.',
     settingOn: 'Açık',
@@ -2531,6 +2531,9 @@ export default {
     loudnessMoved: 'Bakım’a taşındı',
     loudnessMovedHint:
       'Kitaplığının ses düzeyi ölçümü artık Bakım sayfasında, diğer kitaplık işlerinin yanında kendi bölümüne sahip.',
+    doctorMoved: 'Bakım’a taşındı',
+    doctorMovedHint:
+      'Kitaplığındaki sorunların denetimi (kopyalar, artıklar, bozuk şarkılar) artık Bakım sayfasında, diğer kitaplık işlerinin yanında Doktor bölümünde.',
     ratingsRepeat: 'Tekrarla',
     ratingsRepeatOff: 'Kapalı',
     ratingsRepeatDaily: 'Her gün',
@@ -3906,7 +3909,7 @@ export default {
     keeps: 'Korunur',
     ai: {
       hint: 'Claude gibi bir yapay zekâ asistanı, Doctor’ın bulduklarını seninle birlikte gözden geçirsin. Ne istediğini sade sözlerle söyle: her grubu açıklar ve ne yapılacağını önerir, kararı sen verirsin.',
-      helper: 'Yapay zekâ yardımcısı',
+      status: 'Durum',
       offHint:
         'Kapalı. Yardım istediğinde başlat. 2 saat kullanılmazsa ve Downtify yeniden başladığında kendiliğinden durur.',
       connected: 'Açık · {client} bağlı · {minutes} dk kullanılmazsa durur',

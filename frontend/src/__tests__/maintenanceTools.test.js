@@ -63,7 +63,8 @@ vi.mock('/src/model/maintenance', async () => {
     ...waiting,
     queueState: () => '',
     useMaintenance: () => ({
-      view: ref(mocks.page),
+      // Kept, so a test can play the page's next poll.
+      view: (mocks.view = ref(mocks.page)),
       start: (kind) => mocks.api.startMaintenance(kind),
     }),
   }
@@ -240,6 +241,22 @@ describe('Loudness, Ratings and Artist pictures sections', () => {
     expect(mocks.api.controlLoudness).toHaveBeenCalledWith('start')
   })
 
+  it('loudness body reads again when a run starts elsewhere', async () => {
+    await mount(
+      '../components/maintenance/sections/LoudnessSection.vue',
+      loudnessSource
+    )
+    expect(mocks.api.getLoudnessStatus).toHaveBeenCalledTimes(1)
+    // Started from the queue board: the page's view shows it first.
+    mocks.view.value = {
+      history: [],
+      waiting: [],
+      running: [{ section: 'loudness', done: 1, total: 10 }],
+    }
+    await settle()
+    expect(mocks.api.getLoudnessStatus).toHaveBeenCalledTimes(2)
+  })
+
   it('artist pictures section shows the last sharpen and starts one', async () => {
     mocks.page.history = [
       {
@@ -290,7 +307,7 @@ describe('Loudness, Ratings and Artist pictures sections', () => {
       '../components/maintenance/sections/ArtistPicturesSection.vue',
       artistSource
     )
-    expect(textOf(root)).toContain('It hasn’t run yet.')
+    expect(textOf(root)).toContain('No run in the recent list.')
     buttonWith(root, 'Sharpen now').props.onClick()
     await settle()
     expect(mocks.ui.toast).toHaveBeenCalledTimes(1)

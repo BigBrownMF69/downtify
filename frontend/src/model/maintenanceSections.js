@@ -84,7 +84,9 @@ export function openFromHash(hash) {
 export function autoOpen(runs) {
   for (const run of runs || []) {
     const key = run && runKey(run)
-    if (!key || opened.has(key)) continue
+    // A fix asked for by hand (an AI helper apply queues one per song)
+    // doesn't reopen a section the user closed.
+    if (!key || run.hand_fix || opened.has(key)) continue
     opened.add(key)
     if (SECTION_IDS.includes(run.section)) setOpen(run.section, true)
   }

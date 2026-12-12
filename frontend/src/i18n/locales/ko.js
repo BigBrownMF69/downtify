@@ -384,7 +384,7 @@ export default {
     sharpenHint:
       '아티스트의 서비스에 훨씬 선명한 사진이 있으면, 작거나 비어 있거나 모양이 맞지 않는 아티스트 사진과 배너를 그것으로 바꿉니다. 직접 고르거나 올린 이미지는 건드리지 않습니다.',
     sharpenLast: '마지막 실행: {when} · {state}',
-    sharpenNever: '아직 실행된 적이 없습니다.',
+    sharpenNever: '최근 목록에 실행 기록이 없습니다.',
     sharpenNow: '지금 선명하게',
     sharpenDaily: '하루에 한 번 자동으로 실행됩니다.',
     settingOn: '켬',
@@ -2523,6 +2523,9 @@ export default {
     loudnessMoved: '유지 관리로 옮겨짐',
     loudnessMovedHint:
       '라이브러리 음량 측정은 이제 유지 관리 페이지에서 다른 라이브러리 작업 옆에 자체 섹션이 있습니다.',
+    doctorMoved: '유지 관리로 옮겨짐',
+    doctorMovedHint:
+      '라이브러리 문제 점검(중복, 남은 파일, 손상된 곡)은 이제 유지 관리 페이지의 닥터 섹션에서 다른 라이브러리 작업 옆에 있습니다.',
     ratingsRepeat: '반복',
     ratingsRepeatOff: '끔',
     ratingsRepeatDaily: '매일',
@@ -3881,7 +3884,7 @@ export default {
     keeps: '유지',
     ai: {
       hint: 'Claude 같은 AI 어시스턴트가 Doctor가 찾은 내용을 함께 살펴보게 하세요. 원하는 것을 쉬운 말로 알려 주면 각 그룹을 설명하고 할 일을 제안하며, 결정은 직접 합니다.',
-      helper: 'AI 도우미',
+      status: '상태',
       offHint:
         '꺼짐. 도움이 필요할 때 시작하세요. 2시간 동안 사용하지 않거나 Downtify가 다시 시작되면 저절로 멈춥니다.',
       connected:

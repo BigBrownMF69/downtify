@@ -166,4 +166,21 @@ describe('Maintenance section chips', () => {
     expect(hrefs).toEqual(SUB_IDS.map((id) => `/maintenance#${id}`))
     expect(html).toContain('xl:hidden')
   })
+
+  it('only the chip of the section in the address is current', async () => {
+    const chips = (html) =>
+      [...html.matchAll(/<a[^>]*data-chip="([^"]+)"[^>]*>/g)].map((m) => ({
+        id: m[1],
+        tag: m[0],
+      }))
+    const marked = (html) =>
+      chips(html)
+        .filter((c) => c.tag.includes('aria-current'))
+        .map((c) => [c.id, /aria-current="([^"]+)"/.exec(c.tag)[1]])
+    // No section in the address: no chip is current (not "page" for all).
+    expect(marked(await render(SectionChips, '/maintenance'))).toEqual([])
+    expect(marked(await render(SectionChips, '/maintenance#doctor'))).toEqual([
+      ['doctor', 'location'],
+    ])
+  })
 })
