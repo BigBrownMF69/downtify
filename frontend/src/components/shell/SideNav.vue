@@ -25,7 +25,7 @@
             isActive(item)
               ? 'bg-surface-2 font-semibold text-fg'
               : 'font-medium text-muted hover:bg-surface-2/60 hover:text-fg',
-            item.name === 'Maintenance' && !collapsed ? 'xl:pr-10' : '',
+            showChevron(item) ? 'xl:pr-10' : '',
           ]"
           :title="t(item.label)"
         >
@@ -61,7 +61,7 @@
           >
         </RouterLink>
         <button
-          v-if="item.name === 'Maintenance' && !collapsed"
+          v-if="showChevron(item)"
           type="button"
           class="absolute top-1/2 right-2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-control text-muted hover:bg-surface-2 hover:text-fg xl:flex"
           :aria-label="t('maintenance.sectionsNav')"
@@ -80,7 +80,6 @@
         >
           <li v-for="section in subEntries" :key="section.id">
             <RouterLink
-              :key="'maintenance-' + section.id"
               :to="{ name: 'Maintenance', hash: '#' + section.id }"
               :data-subentry="section.id"
               :aria-current="isSubActive(section.id) ? 'location' : undefined"
@@ -373,6 +372,11 @@ const showSubEntries = computed(
     !collapsed.value &&
     (route.name === 'Maintenance' || maintenanceOpen.value)
 )
+// The chevron only matters elsewhere: on the page the list is always open.
+const showChevron = (item) =>
+  item.name === 'Maintenance' &&
+  !collapsed.value &&
+  route.name !== 'Maintenance'
 const busySections = computed(() => busySectionIds(maintenanceView.value))
 const isSubActive = (id) =>
   route.name === 'Maintenance' && route.hash === '#' + id

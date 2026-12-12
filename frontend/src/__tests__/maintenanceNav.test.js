@@ -127,6 +127,15 @@ describe('Maintenance sub-entries in the sidebar', () => {
     )
   })
 
+  it('chevron is absent on Maintenance and present elsewhere', async () => {
+    const on = await render(SideNav, '/maintenance')
+    expect(on).not.toContain('aria-expanded')
+    expect(on).not.toContain('xl:pr-10')
+    const off = await render(SideNav, '/')
+    expect(off).toContain('aria-expanded')
+    expect(off).toContain('xl:pr-10')
+  })
+
   it('collapsed sidebar hides sub-entries', async () => {
     state.collapsed = true
     const html = await render(SideNav, '/maintenance')
@@ -155,6 +164,6 @@ describe('Maintenance section chips', () => {
     const html = await render(SectionChips, '/maintenance')
     const hrefs = [...html.matchAll(/<a[^>]*href="([^"]+)"/g)].map((m) => m[1])
     expect(hrefs).toEqual(SUB_IDS.map((id) => `/maintenance#${id}`))
-    expect(html).toContain('md:hidden')
+    expect(html).toContain('xl:hidden')
   })
 })

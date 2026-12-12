@@ -1,6 +1,6 @@
 <template>
   <nav
-    class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:hidden"
+    class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 xl:hidden"
     :aria-label="t('maintenance.sectionsNav')"
   >
     <RouterLink
