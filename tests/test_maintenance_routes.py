@@ -232,7 +232,8 @@ def test_view_lists_a_started_run_whose_task_is_not_seen_yet(client, rig):
     assert running['title'] == 'Find formats to convert'
     assert running['heavy'] is True
     assert running['screen'] == 'Settings'
-    assert running['done'] == 0 and running['total'] == 0
+    assert running['done'] == 0
+    assert running['total'] == 0
 
 
 def test_running_row_has_the_board_title_and_a_step_key(
@@ -269,7 +270,7 @@ def test_an_unknown_doctor_step_is_not_shown_as_a_raw_key(monkeypatch):
         },
     )
     (task,) = notification_routes.doctor_tasks()
-    assert task.step == ''
+    assert not task.step
     assert task.step_key == 'some_new_step'
 
 
@@ -1298,7 +1299,7 @@ def test_no_two_kinds_claim_the_same_task():
         ),
     ],
 )
-def test_doctor_job_queues_while_another_job_runs(
+def test_doctor_job_queues_while_another_job_runs(  # noqa: PLR0913, PLR0917
     client, rig, monkeypatch, tmp_path, url, body, kind
 ):
     _slot_held()
@@ -2116,7 +2117,7 @@ def _ai_steps(kind, suggestion):
         ),
     ],
 )
-def test_an_ai_repair_waits_its_turn_while_an_upgrade_runs(
+def test_an_ai_repair_waits_its_turn_while_an_upgrade_runs(  # noqa: PLR0913, PLR0917
     client, rig, doctor_ready, section, suggestion, kind, saved
 ):
     _slot_held()

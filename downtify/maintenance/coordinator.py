@@ -384,7 +384,7 @@ class Coordinator:
         run['error'] = error or None
         self._history.insert(0, run)
         del self._history[HISTORY_MAX:]
-        if state in ('failed', 'stopped'):
+        if state in {'failed', 'stopped'}:
             self._skip_dependents(run, state)
 
     @staticmethod
@@ -588,7 +588,7 @@ class Coordinator:
         start = spec.build(dict(options or {}))
         if spec.on_loop:
             # The gate imports this module, so it is imported here.
-            from downtify.maintenance import gate
+            from downtify.maintenance import gate  # noqa: PLC0415
 
             start = gate._on_loop(start)
         return start

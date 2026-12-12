@@ -114,10 +114,10 @@ from downtify.discovery import (
     artist_profile,
 )
 from downtify.library import library_only
-from downtify.maintenance import jobs
 from downtify.library.catalog import (
     resolve_library_file,
 )
+from downtify.maintenance import jobs
 from downtify.metadata import deezer, spotify
 from downtify.services import access
 from downtify.services import artists as artist_service

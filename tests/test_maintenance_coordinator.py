@@ -696,7 +696,8 @@ def test_cannot_rebuild_at_immediate_start_is_raised(registry):
     with pytest.raises(CannotRebuild):
         rig.coord.request('nope', None)
     view = rig.coord.view()
-    assert view['running'] == [] and view['waiting'] == []
+    assert view['running'] == []
+    assert view['waiting'] == []
 
 
 def test_cannot_rebuild_at_its_turn_is_interrupted_and_next_goes(registry):
@@ -896,7 +897,8 @@ def test_queue_order_survives_restart_and_starts_by_itself(
     assert built == []  # it may yet resume by itself
     again.now += 30
     again.coord.tick()
-    assert built == ['a'] and started == ['a']
+    assert built == ['a']
+    assert started == ['a']
     for kind, after in (('a', 'b'), ('b', 'c')):
         again.tasks = [_task_for(kind)]
         again.coord.tick()
