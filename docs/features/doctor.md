@@ -14,7 +14,7 @@ Only admins see it. The Doctor is a section of the [Maintenance](maintenance.md)
 
 Each section below folds open on its own; its header says what it found (**All good**, **3 to merge**, …) so you can see at a glance where there is work. The page remembers which sections you left open.
 
-A repair can change what another section found: merging duplicate songs rewrites playlists and may remove the library file a slskd leftover was matched to, deleting slskd leftovers changes the song counts, merging playlists changes Navidrome's. After a repair, every section it may have changed is marked **Out of date** and its repairs are locked until you **Check again**, so nothing acts on findings that are no longer true. The server refuses those repairs too, not only the page.
+A repair can change what another section found: merging duplicate songs rewrites playlists and may remove the library file a slskd leftover was matched to, deleting slskd leftovers changes the song counts, merging playlists changes Navidrome's. After a repair, every section it may have changed is marked **Out of date** and its repairs are locked until you **Check again**, so nothing acts on findings that are no longer true. The server refuses those repairs too, not only the page. After merging playlists or songs, or fixing Navidrome, the Doctor checks again by itself, but only while its section stays open on the page. If you close it while the repair runs, press **Check again** yourself afterwards.
 
 ## AI helper
 
