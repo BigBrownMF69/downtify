@@ -397,6 +397,14 @@ export default {
       one: '{count} песен с нисък битрейт',
       other: '{count} песни с нисък битрейт',
     },
+    sectionDoctorCount: {
+      one: '{count} открит проблем',
+      other: '{count} открити проблема',
+    },
+    doctorAiWaiting: {
+      one: 'AI помощникът има {count} предложение',
+      other: 'AI помощникът има {count} предложения',
+    },
     editInSettings: 'Промяна в Настройки',
   },
   nav: {
@@ -2604,7 +2612,6 @@ export default {
     navidromeSync: 'Създавай плейлисти в Navidrome',
     navidromeSyncHint:
       'След изтегляния на плейлисти и проверки поддържа плейлист със същото име в Navidrome.',
-    doctor: 'Доктор',
     navidromeM3uImport: 'Navidrome да импортира M3U плейлистите',
     navidromeM3uImportHint:
       'Navidrome превръща всеки M3U, записан от Downtify, в плейлист с обложка. Когато е включено, Downtify не създава втори през API.',

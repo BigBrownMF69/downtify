@@ -33,6 +33,8 @@ for (const [path, tag] of Object.entries({
   '/src/components/maintenance/sections/YoutubeUpgradeSection.vue':
     'youtube-body',
   '/src/components/maintenance/sections/LowBitrateSection.vue': 'low-body',
+  '/src/components/maintenance/sections/DoctorChecks.vue': 'doctor-body',
+  '/src/components/maintenance/sections/AiHelperSection.vue': 'ai-helper-body',
   '/src/components/ui/UiButton.vue': 'button-stub',
   '/src/components/ui/UiEmpty.vue': 'empty',
   '/src/components/ui/UiPanel.vue': 'panel',
@@ -337,7 +339,7 @@ async function mountPage(view) {
 }
 
 describe('Maintenance page sections', () => {
-  it('page has the three moved sections in order', async () => {
+  it('page has the moved sections in order', async () => {
     const r = await mountPage(pageView())
     const ids = findAll(r.root, (n) => n.tag === 'section').map(
       (n) => n.props.id
@@ -347,6 +349,8 @@ describe('Maintenance page sections', () => {
       'library-upgrade',
       'youtube-upgrade',
       'low-bitrate',
+      'doctor',
+      'ai-helper',
     ])
     // The queue board comes first, and stays unfolded.
     const tags = findAll(r.root, (n) =>

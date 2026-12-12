@@ -398,7 +398,7 @@ export default {
     sectionQueued: 'En attente, nº {position}',
     sectionLoudness: 'Volume sonore',
     sectionRatings: 'Notes de Deezer',
-    sectionArtistPictures: 'Images d\'artistes',
+    sectionArtistPictures: "Images d'artistes",
     sectionAiHelper: 'Assistant IA',
     sectionUpgradeCount: {
       one: '{count} titre peut être amélioré',
@@ -411,6 +411,14 @@ export default {
     sectionLowBitrateCount: {
       one: '{count} titre à faible débit',
       other: '{count} titres à faible débit',
+    },
+    sectionDoctorCount: {
+      one: '{count} problème trouvé',
+      other: '{count} problèmes trouvés',
+    },
+    doctorAiWaiting: {
+      one: 'L’assistant IA a {count} suggestion',
+      other: 'L’assistant IA a {count} suggestions',
     },
     editInSettings: 'Modifier dans les Paramètres',
   },
@@ -2673,7 +2681,6 @@ export default {
     navidromeSync: 'Créer les playlists dans Navidrome',
     navidromeSyncHint:
       'Après les téléchargements de playlists et les vérifications, maintient une playlist du même nom dans Navidrome.',
-    doctor: 'Docteur',
     navidromeM3uImport: 'Laisser Navidrome importer les playlists M3U',
     navidromeM3uImportHint:
       'Navidrome transforme chaque M3U écrit par Downtify en playlist avec sa pochette. Activé, Downtify n’en crée pas une deuxième via l’API.',

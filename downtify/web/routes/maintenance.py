@@ -38,6 +38,7 @@ from downtify.maintenance.coordinator import (
 )
 from downtify.maintenance.memory import MemoryReading, recommend_limit
 from downtify.discovery import artist_art_sharpen
+from downtify.doctor import ai as doctor_ai
 from downtify.services import state as app_state
 from downtify.upgrade import store as upgrade_store
 from downtify.web.admin_access import admin_user
@@ -439,7 +440,12 @@ def _view(
             }
             for kind, info in HEAVY_KINDS.items()
         ],
-        'sections': section_counts() if sections is None else sections,
+        'sections': {
+            **(section_counts() if sections is None else sections),
+            # The AI helper runs no job: its header says whether it is on
+            # (an in-memory read, never cached).
+            'ai-helper': {'running': doctor_ai.helper.running},
+        },
     }
 
 

@@ -398,6 +398,14 @@ export default {
       one: '{count} düşük bit hızlı şarkı',
       other: '{count} düşük bit hızlı şarkı',
     },
+    sectionDoctorCount: {
+      one: '{count} sorun bulundu',
+      other: '{count} sorun bulundu',
+    },
+    doctorAiWaiting: {
+      one: 'Yapay zekâ yardımcısının {count} önerisi var',
+      other: 'Yapay zekâ yardımcısının {count} önerisi var',
+    },
     editInSettings: 'Ayarlar’da düzenle',
   },
   nav: {
@@ -2605,7 +2613,6 @@ export default {
     navidromeSync: 'Navidrome’da çalma listesi oluştur',
     navidromeSyncHint:
       'Çalma listesi indirmeleri ve izleyici kontrollerinden sonra Navidrome’da aynı adlı bir liste tut.',
-    doctor: 'Doktor',
     navidromeM3uImport: 'M3U çalma listelerini Navidrome içe aktarsın',
     navidromeM3uImportHint:
       'Navidrome, Downtify’ın yazdığı her M3U’dan kapaklı bir çalma listesi yapar. Bu açıkken Downtify API üzerinden ikinci bir liste oluşturmaz.',

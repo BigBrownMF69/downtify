@@ -375,6 +375,14 @@ export default {
       one: '{count} 首低位元率歌曲',
       other: '{count} 首低位元率歌曲',
     },
+    sectionDoctorCount: {
+      one: '發現 {count} 個問題',
+      other: '發現 {count} 個問題',
+    },
+    doctorAiWaiting: {
+      one: 'AI 助手有 {count} 則建議',
+      other: 'AI 助手有 {count} 則建議',
+    },
     editInSettings: '在設定中編輯',
   },
   nav: {
@@ -2476,7 +2484,6 @@ export default {
     navidromeSync: '在 Navidrome 建立播放清單',
     navidromeSyncHint:
       '播放清單下載和監控檢查完成後，維護一份同名的 Navidrome 播放清單。',
-    doctor: '醫生',
     navidromeM3uImport: '讓 Navidrome 匯入 M3U 播放清單',
     navidromeM3uImportHint:
       'Navidrome 會把 Downtify 寫入的每個 M3U 變成附封面的播放清單。開啟後，Downtify 不再透過 API 另外建立一個。',

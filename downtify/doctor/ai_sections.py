@@ -740,7 +740,7 @@ def _slskd_steps(chosen: list[dict[str, Any]], _user_id: int):
 
 
 def navidrome_plan(nd: dict[str, Any]) -> dict[str, Any]:
-    """The page's own plan (DoctorSettings.vue ``navidromePlan``)."""
+    """The page's own plan (DoctorChecks.vue ``navidromePlan``)."""
 
     remove: list[str] = []
     blocked: list[str] = []

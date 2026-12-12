@@ -404,6 +404,14 @@ export default {
       one: '{count} alacsony bitrátájú dal',
       other: '{count} alacsony bitrátájú dal',
     },
+    sectionDoctorCount: {
+      one: '{count} probléma található',
+      other: '{count} probléma található',
+    },
+    doctorAiWaiting: {
+      one: 'A MI-segédnek {count} javaslata van',
+      other: 'A MI-segédnek {count} javaslata van',
+    },
     editInSettings: 'Szerkesztés a Beállításokban',
   },
   nav: {
@@ -2631,7 +2639,6 @@ export default {
     navidromeSync: 'Listák létrehozása a Navidrome-ban',
     navidromeSyncHint:
       'Listaletöltések és figyelő-ellenőrzések után azonos nevű listát tart fenn a Navidrome-ban.',
-    doctor: 'Doktor',
     navidromeM3uImport: 'A Navidrome importálja az M3U lejátszási listákat',
     navidromeM3uImportHint:
       'A Navidrome minden M3U-ból, amit a Downtify ír, borítóval ellátott listát készít. Bekapcsolva a Downtify nem hoz létre másodikat az API-n keresztül.',

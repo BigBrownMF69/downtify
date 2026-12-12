@@ -413,6 +413,14 @@ export default {
       one: '{count} brano a basso bitrate',
       other: '{count} brani a basso bitrate',
     },
+    sectionDoctorCount: {
+      one: '{count} problema trovato',
+      other: '{count} problemi trovati',
+    },
+    doctorAiWaiting: {
+      one: 'L’assistente IA ha {count} suggerimento',
+      other: 'L’assistente IA ha {count} suggerimenti',
+    },
     editInSettings: 'Modifica nelle Impostazioni',
   },
   nav: {
@@ -2716,7 +2724,6 @@ export default {
     navidromeSync: 'Crea le playlist in Navidrome',
     navidromeSyncHint:
       'Dopo i download delle playlist e i controlli del monitoraggio, mantiene una playlist di Navidrome con lo stesso nome.',
-    doctor: 'Diagnostica',
     navidromeM3uImport: 'Lascia che Navidrome importi le playlist M3U',
     navidromeM3uImportHint:
       'Navidrome trasforma ogni M3U scritto da Downtify in una playlist con la sua copertina. Con questa opzione attiva, Downtify non ne crea una seconda tramite l’API.',

@@ -412,6 +412,14 @@ export default {
       one: '{count} Song mit niedriger Bitrate',
       other: '{count} Songs mit niedriger Bitrate',
     },
+    sectionDoctorCount: {
+      one: '{count} Problem gefunden',
+      other: '{count} Probleme gefunden',
+    },
+    doctorAiWaiting: {
+      one: 'Der KI-Helfer hat {count} Vorschlag',
+      other: 'Der KI-Helfer hat {count} Vorschläge',
+    },
     editInSettings: 'In den Einstellungen ändern',
   },
   nav: {
@@ -2687,7 +2695,6 @@ export default {
     navidromeSync: 'Playlists in Navidrome erstellen',
     navidromeSyncHint:
       'Halte nach Playlist-Downloads und Überwachungsprüfungen eine gleichnamige Playlist in Navidrome aktuell.',
-    doctor: 'Doktor',
     navidromeM3uImport: 'Navidrome die M3U-Playlists importieren lassen',
     navidromeM3uImportHint:
       'Navidrome macht aus jeder M3U, die Downtify schreibt, eine Playlist mit Cover. Ist das an, legt Downtify keine zweite über die API an.',

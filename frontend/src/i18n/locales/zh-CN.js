@@ -368,6 +368,14 @@ export default {
       one: '{count} 首低码率歌曲',
       other: '{count} 首低码率歌曲',
     },
+    sectionDoctorCount: {
+      one: '发现 {count} 个问题',
+      other: '发现 {count} 个问题',
+    },
+    doctorAiWaiting: {
+      one: 'AI 助手有 {count} 条建议',
+      other: 'AI 助手有 {count} 条建议',
+    },
     editInSettings: '在设置中编辑',
   },
   nav: {
@@ -2447,7 +2455,6 @@ export default {
     navidromeSync: '在 Navidrome 中创建播放列表',
     navidromeSyncHint:
       '下载播放列表和监控检查后，同步维护同名的 Navidrome 播放列表。',
-    doctor: '医生',
     navidromeM3uImport: '让 Navidrome 导入 M3U 播放列表',
     navidromeM3uImportHint:
       'Navidrome 会把 Downtify 写入的每个 M3U 变成带封面的播放列表。开启后，Downtify 不再通过 API 再创建一个。',

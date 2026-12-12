@@ -87,8 +87,9 @@ describe('parseSettingsSources', () => {
     const keys = found.map((e) => e.label.key)
     expect(found.length).toBeGreaterThan(150)
     expect(keys).toContain('settings.theme')
-    expect(keys).toContain('doctor.title')
-    expect(keys).toContain('doctor.runCheckup')
+    // The Doctor lives on the Maintenance page now, not in Settings.
+    expect(keys).not.toContain('doctor.title')
+    expect(keys).not.toContain('doctor.runCheckup')
     expect(new Set(found.map((e) => e.section)).size).toBeGreaterThan(10)
   })
 

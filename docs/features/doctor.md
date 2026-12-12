@@ -4,9 +4,9 @@ icon: lucide/stethoscope
 
 # Doctor
 
-New Downtify versions fix problems **from then on**: slskd transfers are now removed after they are imported, a playlist's cover sits next to its M3U, Navidrome playlists are synced. Files and playlists an older version wrote keep the old shape, though — the second copy of every Soulseek download, the M3U left at its old location, the Navidrome playlist that shows up twice. **Settings → Doctor** finds that leftover state and repairs what it can *prove* is safe, so a library started on an old version catches up with the new one.
+New Downtify versions fix problems **from then on**: slskd transfers are now removed after they are imported, a playlist's cover sits next to its M3U, Navidrome playlists are synced. Files and playlists an older version wrote keep the old shape, though — the second copy of every Soulseek download, the M3U left at its old location, the Navidrome playlist that shows up twice. **Maintenance → Doctor** finds that leftover state and repairs what it can *prove* is safe, so a library started on an old version catches up with the new one.
 
-Only admins see it.
+Only admins see it. The Doctor is a section of the [Maintenance](maintenance.md) page; the old address, `/settings/doctor`, opens it there.
 
 ## Health check
 
@@ -19,6 +19,8 @@ A repair can change what another section found: merging duplicate songs rewrites
 ## AI helper
 
 Going through every finding by hand is a lot of reading, and the checks below are strict yes-or-no rules. The **AI helper** lets an AI assistant such as Claude do that reading with you. Tell it in plain words what you want ("these are all the same road-trip mix, keep one", "keep the album version of these songs, not the remixes"). It compares, explains each finding, and suggests what to do. The decisions stay yours. It covers every section: [duplicate playlists](#duplicate-playlists), [duplicate songs](#duplicate-songs), [songs downloaded again under a new Spotify ID](#downloaded-again-under-a-new-spotify-id), [slskd leftovers](#slskd-leftovers) and [Navidrome](#navidrome).
+
+The helper has a section of its own, **AI helper**, at the bottom of the [Maintenance](maintenance.md) page; its header says **Running** while it is on. When it has suggestions waiting, the Doctor's section says so at the top, with a link to it.
 
 It is meant for the occasional clean-up, not to run all the time:
 

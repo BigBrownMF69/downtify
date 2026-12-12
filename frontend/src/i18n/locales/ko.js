@@ -394,6 +394,14 @@ export default {
       one: '저비트레이트 노래 {count}곡',
       other: '저비트레이트 노래 {count}곡',
     },
+    sectionDoctorCount: {
+      one: '문제 {count}개 발견',
+      other: '문제 {count}개 발견',
+    },
+    doctorAiWaiting: {
+      one: 'AI 도우미의 제안 {count}개',
+      other: 'AI 도우미의 제안 {count}개',
+    },
     editInSettings: '설정에서 편집',
   },
   nav: {
@@ -2599,7 +2607,6 @@ export default {
     navidromeSync: 'Navidrome에 재생목록 생성',
     navidromeSyncHint:
       '재생목록 다운로드 및 모니터링 확인 후, Navidrome에 동일한 이름의 재생목록을 동기화합니다.',
-    doctor: '닥터',
     navidromeM3uImport: 'Navidrome이 M3U 재생목록을 가져오게 하기',
     navidromeM3uImportHint:
       'Navidrome은 Downtify가 쓰는 각 M3U를 커버가 있는 재생목록으로 만듭니다. 켜면 Downtify가 API로 두 번째 재생목록을 만들지 않습니다.',

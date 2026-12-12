@@ -1,5 +1,19 @@
 <template>
   <div class="flex flex-col gap-8">
+    <!-- The AI helper (its own section, further down) has suggestions -->
+    <p
+      v-if="aiWaiting"
+      data-ai-waiting
+      class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted"
+    >
+      <span>{{ t('maintenance.doctorAiWaiting', { count: aiWaiting }) }}</span>
+      <RouterLink
+        :to="{ name: 'Maintenance', hash: '#ai-helper' }"
+        class="text-accent underline"
+        >{{ t('maintenance.sectionAiHelper') }}</RouterLink
+      >
+    </p>
+
     <SettingGroup :title="t('doctor.title')" :description="t('doctor.intro')">
       <SettingRow
         :label="t('doctor.checkup')"
@@ -42,9 +56,6 @@
     </SettingGroup>
 
     <div class="flex flex-col gap-3">
-      <!-- An AI assistant that looks at the findings with you -->
-      <AiHelper :busy="busy" :stale="stale" @applied="refresh" />
-
       <!-- slskd leftovers -->
       <DoctorSection
         id="slskd"
@@ -839,6 +850,7 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 
 import API from '/src/model/api'
 import { applyUnlessWaiting, startedBody } from '/src/model/maintenance'
+import { onDoctorChanged } from '/src/model/doctorEvents'
 import { useI18n } from '/src/i18n'
 import { useUi } from '/src/model/ui'
 import { usePlayer } from '/src/model/player'
@@ -851,17 +863,16 @@ import UiProgress from '/src/components/ui/UiProgress.vue'
 import UiSegmented from '/src/components/ui/UiSegmented.vue'
 import SettingGroup from '/src/components/settings/SettingGroup.vue'
 import SettingRow from '/src/components/settings/SettingRow.vue'
-import CheckLine from '/src/components/settings/doctor/CheckLine.vue'
-import DoctorSection from '/src/components/settings/doctor/DoctorSection.vue'
-import DoctorCover from '/src/components/settings/doctor/DoctorCover.vue'
-import AiHelper from '/src/components/settings/doctor/AiHelper.vue'
-import FormatsSection from '/src/components/settings/doctor/FormatsSection.vue'
-import BrokenSection from '/src/components/settings/doctor/BrokenSection.vue'
-import AlbumsSection from '/src/components/settings/doctor/AlbumsSection.vue'
-import SlskdFolderBreakdown from '/src/components/settings/doctor/SlskdFolderBreakdown.vue'
-import { playlistCoverOf } from '/src/components/settings/doctor/covers'
-import PlaylistGroupCard from '/src/components/settings/doctor/PlaylistGroupCard.vue'
-import DuplicateGroupCard from '/src/components/settings/doctor/DuplicateGroupCard.vue'
+import CheckLine from '/src/components/maintenance/doctor/CheckLine.vue'
+import DoctorSection from '/src/components/maintenance/doctor/DoctorSection.vue'
+import DoctorCover from '/src/components/maintenance/doctor/DoctorCover.vue'
+import FormatsSection from '/src/components/maintenance/doctor/FormatsSection.vue'
+import BrokenSection from '/src/components/maintenance/doctor/BrokenSection.vue'
+import AlbumsSection from '/src/components/maintenance/doctor/AlbumsSection.vue'
+import SlskdFolderBreakdown from '/src/components/maintenance/doctor/SlskdFolderBreakdown.vue'
+import { playlistCoverOf } from '/src/components/maintenance/doctor/covers'
+import PlaylistGroupCard from '/src/components/maintenance/doctor/PlaylistGroupCard.vue'
+import DuplicateGroupCard from '/src/components/maintenance/doctor/DuplicateGroupCard.vue'
 import {
   groupKey,
   mergeCounts,
@@ -1540,6 +1551,33 @@ async function repairNavidrome() {
   )
 }
 
-onMounted(refresh)
-onBeforeUnmount(() => clearTimeout(timer))
+// The AI helper's suggestions still waiting for Apply or Dismiss (it has
+// its own section): read on open and when the helper changed something,
+// never polled from here.
+const aiWaiting = ref(0)
+async function readAiWaiting() {
+  try {
+    const { data } = await API.doctorAiStatus()
+    aiWaiting.value = (data?.suggestions || []).filter(
+      (s) => s.state === 'waiting'
+    ).length
+  } catch {
+    // The line just stays as it was.
+  }
+}
+
+// The AI helper applied a suggestion: what the Doctor found changed.
+const stopListening = onDoctorChanged(() => {
+  refresh()
+  readAiWaiting()
+})
+
+onMounted(() => {
+  refresh()
+  readAiWaiting()
+})
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  stopListening()
+})
 </script>

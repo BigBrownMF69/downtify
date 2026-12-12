@@ -412,6 +412,14 @@ export default {
       one: '{count} τραγούδι χαμηλού bitrate',
       other: '{count} τραγούδια χαμηλού bitrate',
     },
+    sectionDoctorCount: {
+      one: '{count} πρόβλημα βρέθηκε',
+      other: '{count} προβλήματα βρέθηκαν',
+    },
+    doctorAiWaiting: {
+      one: 'Ο βοηθός AI έχει {count} πρόταση',
+      other: 'Ο βοηθός AI έχει {count} προτάσεις',
+    },
     editInSettings: 'Αλλαγή στις Ρυθμίσεις',
   },
   nav: {
@@ -2665,7 +2673,6 @@ export default {
     navidromeSync: 'Δημιουργία λιστών στο Navidrome',
     navidromeSyncHint:
       'Μετά από λήψεις λιστών και ελέγχους, διατηρεί λίστα με το ίδιο όνομα στο Navidrome.',
-    doctor: 'Γιατρός',
     navidromeM3uImport: 'Να εισάγει το Navidrome τις λίστες M3U',
     navidromeM3uImportHint:
       'Το Navidrome κάνει κάθε M3U που γράφει το Downtify λίστα με εξώφυλλο. Όταν είναι ενεργό, το Downtify δεν δημιουργεί δεύτερη μέσω API.',

@@ -1319,10 +1319,6 @@
             <ActivitySettings />
           </template>
 
-          <template v-else-if="section === 'doctor'">
-            <DoctorSettings />
-          </template>
-
           <template v-else-if="section === 'notifications'">
             <NotificationSettings />
           </template>
@@ -1524,9 +1520,6 @@ const ExternalLibrarySettings = lazyComponent(
 const ActivitySettings = lazyComponent(
   () => import('/src/components/settings/ActivitySettings.vue')
 )
-const DoctorSettings = lazyComponent(
-  () => import('/src/components/settings/DoctorSettings.vue')
-)
 const AppsSettings = lazyComponent(
   () => import('/src/components/settings/AppsSettings.vue')
 )
@@ -1692,12 +1685,6 @@ const sections = computed(() =>
         id: 'activity',
         icon: 'activity',
         label: t('settings.activity'),
-        admin: true,
-      },
-      {
-        id: 'doctor',
-        icon: 'stethoscope',
-        label: t('settings.doctor'),
         admin: true,
       },
       {

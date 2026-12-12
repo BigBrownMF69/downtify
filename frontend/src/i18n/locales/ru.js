@@ -446,6 +446,18 @@ export default {
       many: '{count} песен с низким битрейтом',
       other: '{count} песни с низким битрейтом',
     },
+    sectionDoctorCount: {
+      one: 'Найдена {count} проблема',
+      few: 'Найдено {count} проблемы',
+      many: 'Найдено {count} проблем',
+      other: 'Найдено {count} проблемы',
+    },
+    doctorAiWaiting: {
+      one: 'У ИИ-помощника {count} предложение',
+      few: 'У ИИ-помощника {count} предложения',
+      many: 'У ИИ-помощника {count} предложений',
+      other: 'У ИИ-помощника {count} предложения',
+    },
     editInSettings: 'Изменить в настройках',
   },
   nav: {
@@ -2951,7 +2963,6 @@ export default {
     navidromeSync: 'Создавать плейлисты в Navidrome',
     navidromeSyncHint:
       'После загрузки плейлистов и проверок монитора Navidrome содержит плейлист с тем же именем.',
-    doctor: 'Доктор',
     navidromeM3uImport: 'Пусть Navidrome импортирует плейлисты M3U',
     navidromeM3uImportHint:
       'Navidrome превращает каждый M3U, который пишет Downtify, в плейлист с обложкой. Когда это включено, Downtify не создаёт второй через API.',

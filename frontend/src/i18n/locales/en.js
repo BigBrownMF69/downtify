@@ -392,6 +392,14 @@ export default {
       one: '{count} low-bitrate song',
       other: '{count} low-bitrate songs',
     },
+    sectionDoctorCount: {
+      one: '{count} problem found',
+      other: '{count} problems found',
+    },
+    doctorAiWaiting: {
+      one: 'The AI helper has {count} suggestion',
+      other: 'The AI helper has {count} suggestions',
+    },
     editInSettings: 'Edit in Settings',
   },
   nav: {
@@ -2630,7 +2638,6 @@ export default {
     navidromeSync: 'Create playlists in Navidrome',
     navidromeSyncHint:
       'After playlist downloads and monitor checks, keep a Navidrome playlist with the same name.',
-    doctor: 'Doctor',
     navidromeM3uImport: 'Let Navidrome import the M3U playlists',
     navidromeM3uImportHint:
       'Navidrome turns each M3U Downtify writes into a playlist with its cover. With this on, Downtify doesn’t create a second one through the API.',

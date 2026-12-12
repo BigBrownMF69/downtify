@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from downtify.auth.core import ADMIN, rule_for
 from downtify.core import paths as core_paths
+from downtify.doctor import ai as doctor_ai
 from downtify.integrations import notifications
 from downtify.library import catalog_worker
 from downtify.maintenance import coordinator as coordinator_module
@@ -2713,6 +2714,7 @@ def test_view_has_section_counts(client, rig, monkeypatch, tmp_path):
         'youtube-upgrade': {'count': None},
         'low-bitrate': {'count': None},
         'doctor': {'count': None},
+        'ai-helper': {'running': False},
     }
 
     store = _youtube_ready(monkeypatch, tmp_path)
@@ -2738,6 +2740,21 @@ def test_view_has_section_counts(client, rig, monkeypatch, tmp_path):
     maintenance_routes.forget_section_counts()
     body = client.get('/api/maintenance').json()
     assert body['sections']['youtube-upgrade'] == {'count': None}
+
+
+def test_view_says_whether_the_ai_helper_is_on(client, rig, monkeypatch):
+    fresh = doctor_ai.Helper()
+    monkeypatch.setattr(doctor_ai, 'helper', fresh)
+    maintenance_routes.forget_section_counts()
+    body = client.get('/api/maintenance').json()
+    assert body['sections']['ai-helper'] == {'running': False}
+    # On: read fresh, not from the cached counts.
+    fresh.start()
+    body = client.get('/api/maintenance').json()
+    assert body['sections']['ai-helper'] == {'running': True}
+    fresh.stop()
+    body = client.get('/api/maintenance').json()
+    assert body['sections']['ai-helper'] == {'running': False}
 
 
 def test_section_counts_are_kept_a_few_seconds(client, rig, monkeypatch):
