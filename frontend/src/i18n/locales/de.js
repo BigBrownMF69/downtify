@@ -408,6 +408,8 @@ export default {
     settingOn: 'An',
     settingOff: 'Aus',
     sectionAiHelper: 'KI-Helfer',
+    sectionsNav: 'Wartungsbereiche',
+    sectionBusy: 'Läuft oder wartet',
     sectionUpgradeCount: {
       one: '{count} Song lässt sich verbessern',
       other: '{count} Songs lassen sich verbessern',

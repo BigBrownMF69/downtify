@@ -400,6 +400,8 @@ export default {
     settingOn: 'Be',
     settingOff: 'Ki',
     sectionAiHelper: 'MI-segéd',
+    sectionsNav: 'Karbantartási részek',
+    sectionBusy: 'Fut vagy várakozik',
     sectionUpgradeCount: {
       one: '{count} dal javítható',
       other: '{count} dal javítható',

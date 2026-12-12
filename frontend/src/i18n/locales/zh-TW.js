@@ -371,6 +371,8 @@ export default {
     settingOn: '開',
     settingOff: '關',
     sectionAiHelper: 'AI 助手',
+    sectionsNav: '維護區塊',
+    sectionBusy: '執行中或等待中',
     sectionUpgradeCount: {
       one: '{count} 首歌曲可改善',
       other: '{count} 首歌曲可改善',

@@ -37,6 +37,7 @@ for (const [path, tag] of Object.entries({
   '/src/components/maintenance/QueueBoard.vue': 'queue-board',
   '/src/components/maintenance/RatingsPanel.vue': 'ratings-panel',
   '/src/components/maintenance/RecentList.vue': 'recent-list',
+  '/src/components/maintenance/SectionChips.vue': 'section-chips',
   '/src/components/maintenance/SlskdSettingsLine.vue': 'slskd-line',
   '/src/components/maintenance/sections/UpgradeSection.vue': 'upgrade-body',
   '/src/components/maintenance/sections/YoutubeUpgradeSection.vue':

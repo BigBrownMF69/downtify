@@ -436,6 +436,8 @@ export default {
     settingOn: 'Вкл.',
     settingOff: 'Выкл.',
     sectionAiHelper: 'ИИ-помощник',
+    sectionsNav: 'Разделы обслуживания',
+    sectionBusy: 'Выполняется или ждёт',
     sectionUpgradeCount: {
       one: '{count} песню можно улучшить',
       few: '{count} песни можно улучшить',

@@ -390,6 +390,8 @@ export default {
     settingOn: '켬',
     settingOff: '끔',
     sectionAiHelper: 'AI 도우미',
+    sectionsNav: '유지 관리 섹션',
+    sectionBusy: '실행 중 또는 대기 중',
     sectionUpgradeCount: {
       one: '개선할 수 있는 노래 {count}곡',
       other: '개선할 수 있는 노래 {count}곡',

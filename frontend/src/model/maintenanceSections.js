@@ -24,6 +24,15 @@ export const SECTIONS = [
 ]
 export const SECTION_IDS = SECTIONS.map((section) => section.id)
 
+/** The ids of sections that have a running or waiting job (the nav dots). */
+export function busySectionIds(view) {
+  const busy = new Set()
+  for (const run of [...(view?.running || []), ...(view?.waiting || [])]) {
+    if (run?.section) busy.add(run.section)
+  }
+  return busy
+}
+
 const STORE_KEY = 'downtify.maintenance.open'
 
 function read() {

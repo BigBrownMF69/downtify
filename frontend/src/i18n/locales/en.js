@@ -388,6 +388,8 @@ export default {
     settingOn: 'On',
     settingOff: 'Off',
     sectionAiHelper: 'AI helper',
+    sectionsNav: 'Maintenance sections',
+    sectionBusy: 'Running or waiting',
     sectionUpgradeCount: {
       one: '{count} song can be improved',
       other: '{count} songs can be improved',

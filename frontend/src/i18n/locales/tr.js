@@ -394,6 +394,8 @@ export default {
     settingOn: 'Açık',
     settingOff: 'Kapalı',
     sectionAiHelper: 'Yapay zekâ yardımcısı',
+    sectionsNav: 'Bakım bölümleri',
+    sectionBusy: 'Çalışıyor veya bekliyor',
     sectionUpgradeCount: {
       one: '{count} şarkı iyileştirilebilir',
       other: '{count} şarkı iyileştirilebilir',

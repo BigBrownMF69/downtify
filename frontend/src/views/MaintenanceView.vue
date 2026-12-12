@@ -18,6 +18,8 @@
       </UiButton>
     </PageHeader>
 
+    <SectionChips v-if="auth.isAdmin.value" />
+
     <UiEmpty
       v-if="!auth.isAdmin.value"
       icon="lock"
@@ -169,6 +171,7 @@ import SlskdSettingsLine from '/src/components/maintenance/SlskdSettingsLine.vue
 import MemoryPanel from '/src/components/maintenance/MemoryPanel.vue'
 import QueueBoard from '/src/components/maintenance/QueueBoard.vue'
 import RecentList from '/src/components/maintenance/RecentList.vue'
+import SectionChips from '/src/components/maintenance/SectionChips.vue'
 import UiButton from '/src/components/ui/UiButton.vue'
 import UiEmpty from '/src/components/ui/UiEmpty.vue'
 import UiPanel from '/src/components/ui/UiPanel.vue'

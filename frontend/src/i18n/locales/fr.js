@@ -408,6 +408,8 @@ export default {
     settingOn: 'Activé',
     settingOff: 'Désactivé',
     sectionAiHelper: 'Assistant IA',
+    sectionsNav: 'Sections de maintenance',
+    sectionBusy: 'En cours ou en attente',
     sectionUpgradeCount: {
       one: '{count} titre peut être amélioré',
       other: '{count} titres peuvent être améliorés',

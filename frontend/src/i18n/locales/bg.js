@@ -393,6 +393,8 @@ export default {
     settingOn: 'Включено',
     settingOff: 'Изключено',
     sectionAiHelper: 'AI помощник',
+    sectionsNav: 'Секции за поддръжка',
+    sectionBusy: 'Работи или чака',
     sectionUpgradeCount: {
       one: '{count} песен може да се подобри',
       other: '{count} песни могат да се подобрят',

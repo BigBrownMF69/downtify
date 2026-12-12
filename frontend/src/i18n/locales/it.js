@@ -409,6 +409,8 @@ export default {
     settingOn: 'Attivo',
     settingOff: 'Disattivato',
     sectionAiHelper: 'Assistente IA',
+    sectionsNav: 'Sezioni di manutenzione',
+    sectionBusy: 'In corso o in attesa',
     sectionUpgradeCount: {
       one: '{count} brano può essere migliorato',
       other: '{count} brani possono essere migliorati',

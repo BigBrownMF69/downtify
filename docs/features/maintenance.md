@@ -22,7 +22,7 @@ Only admins see the page (see [Users & Sign-in](users.md#admins-and-users)). It 
 - **Ratings from Deezer**: gives your songs in Navidrome stars from how popular they are on Deezer, with its options and its **Run now** button. It used to be in **Settings → Navidrome**; see [Ratings from Deezer](navidrome-ratings.md).
 - **Recent**: the last jobs that finished, stopped, failed, were skipped or were stopped by a restart. A job is **skipped** when a job it needed failed or was stopped first, for example **Convert to MP3** after **Find formats to convert**. Its line says why.
 
-The page refreshes by itself every few seconds, so it is right after you reload it or open it on another device. **Memory** and these three sections fold: press a section's title to open or close it, and the page remembers which ones are open. A closed section still shows how far its job got or how many songs it found. The screens of the other jobs stay where they are; they now say when a job is waiting its turn.
+The page refreshes by itself every few seconds, so it is right after you reload it or open it on another device. **Memory** and these three sections fold: press a section's title to open or close it, and the page remembers which ones are open. A closed section still shows how far its job got or how many songs it found. The screens of the other jobs stay where they are; they now say when a job is waiting its turn. In the sidebar, **Maintenance** has a small arrow that opens a list of its sections, so each one is a single click away (the list is also open while you are on the page). A dot marks a section that has a job running or waiting. On a phone, a row of chips at the top of the page does the same.
 
 ## Which jobs wait in line
 

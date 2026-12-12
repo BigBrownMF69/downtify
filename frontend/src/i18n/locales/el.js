@@ -408,6 +408,8 @@ export default {
     settingOn: 'Ενεργό',
     settingOff: 'Ανενεργό',
     sectionAiHelper: 'Βοηθός AI',
+    sectionsNav: 'Ενότητες συντήρησης',
+    sectionBusy: 'Εκτελείται ή περιμένει',
     sectionUpgradeCount: {
       one: '{count} τραγούδι μπορεί να βελτιωθεί',
       other: '{count} τραγούδια μπορούν να βελτιωθούν',
