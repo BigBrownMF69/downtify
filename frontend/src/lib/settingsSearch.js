@@ -288,6 +288,34 @@ function visible(el) {
 }
 
 /**
+ * A link to one setting (#artist-photos): waits for the row with that id
+ * (its section loads its data first), then scrolls to it and lights it up
+ * like a search result. Gives up after 4 s, and as soon as `stillHere()`
+ * says the page was left: the next page may have an element with the same
+ * id. Resolves true when it scrolled.
+ */
+export async function scrollToAnchor(
+  id,
+  stillHere,
+  find = (wanted) => document.getElementById(wanted)
+) {
+  const started = Date.now()
+  while (stillHere() && Date.now() - started < 4000) {
+    // Waits first: the router's own scroll to the top comes after mount.
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    if (!stillHere()) return false
+    const target = find(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      target.classList.add('setting-found')
+      setTimeout(() => target.classList.remove('setting-found'), 2000)
+      return true
+    }
+  }
+  return false
+}
+
+/**
  * Finds the element showing one of `texts` (tried in order) inside
  * `root`, and returns the row or box around it to scroll to.
  */

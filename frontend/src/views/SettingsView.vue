@@ -1494,10 +1494,10 @@
 
 <script setup>
 import GlobalQueueControl from '/src/components/queue/GlobalQueueControl.vue'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import SettingsSearch from '/src/components/settings/SettingsSearch.vue'
-import { findSettingTarget } from '/src/lib/settingsSearch'
+import { findSettingTarget, scrollToAnchor } from '/src/lib/settingsSearch'
 import AppIcon from '/src/components/ui/AppIcon.vue'
 import AppLogo from '/src/components/ui/AppLogo.vue'
 import UiBadge from '/src/components/ui/UiBadge.vue'
@@ -1799,26 +1799,24 @@ async function goToSetting(item) {
 
 // A link to one setting (#artist-photos, from Maintenance → Artist
 // pictures): scroll to it and light it up like a search result, once its
-// section has loaded.
-async function goToAnchor(hash) {
+// section has loaded. Only on Settings: the page stays mounted while it
+// fades out, and the next page's hash (#doctor) is not a setting.
+let leaving = false
+function goToAnchor(hash) {
   const id = String(hash || '').replace(/^#/, '')
-  if (!id) return
+  if (!id || leaving || route.name !== 'Settings') return
   const run = ++finding
-  const started = Date.now()
-  while (run === finding && Date.now() - started < 4000) {
-    // Waits first: the router's own scroll to the top comes after mount.
-    await new Promise((resolve) => setTimeout(resolve, 80))
-    const target = document.getElementById(id)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      target.classList.add('setting-found')
-      setTimeout(() => target.classList.remove('setting-found'), 2000)
-      return
-    }
-  }
+  scrollToAnchor(
+    id,
+    () => !leaving && run === finding && route.name === 'Settings'
+  )
 }
 onMounted(() => goToAnchor(route.hash))
 watch(() => route.hash, goToAnchor)
+onBeforeUnmount(() => {
+  leaving = true
+  finding += 1
+})
 
 function needsValue(value) {
   return String(value ?? '').trim() ? '' : t('settings.required')

@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   normalize,
   parseSettingsSources,
+  scrollToAnchor,
   searchSettings,
 } from '../lib/settingsSearch'
 
@@ -154,5 +155,57 @@ describe('searchSettings', () => {
 describe('normalize', () => {
   it('normalizes text', () => {
     expect(normalize('  Thème\n Clair ')).toBe('theme clair')
+  })
+})
+
+describe('scrollToAnchor', () => {
+  afterEach(() => vi.useRealTimers())
+
+  function row() {
+    const classes = new Set()
+    return {
+      scrollIntoView: vi.fn(),
+      classList: {
+        add: (c) => classes.add(c),
+        remove: (c) => classes.delete(c),
+      },
+      classes,
+    }
+  }
+
+  it('scrolls to the row once it shows up and lights it up', async () => {
+    vi.useFakeTimers()
+    const target = row()
+    let shown = null
+    const done = scrollToAnchor(
+      'artist-photos',
+      () => true,
+      (id) => (id === 'artist-photos' ? shown : null)
+    )
+    await vi.advanceTimersByTimeAsync(400)
+    expect(target.scrollIntoView).not.toHaveBeenCalled()
+    shown = target
+    await vi.advanceTimersByTimeAsync(100)
+    expect(await done).toBe(true)
+    expect(target.scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(target.classes.has('setting-found')).toBe(true)
+  })
+
+  it('stops when Settings is left: no scroll on the next page', async () => {
+    vi.useFakeTimers()
+    // Settings -> /maintenance#doctor: the next page has a #doctor too.
+    const doctor = row()
+    let onSettings = true
+    const done = scrollToAnchor(
+      'doctor',
+      () => onSettings,
+      () => (onSettings ? null : doctor)
+    )
+    await vi.advanceTimersByTimeAsync(200)
+    onSettings = false
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await done).toBe(false)
+    expect(doctor.scrollIntoView).not.toHaveBeenCalled()
+    expect(doctor.classes.has('setting-found')).toBe(false)
   })
 })
