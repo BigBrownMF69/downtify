@@ -3962,7 +3962,6 @@ export default {
     hasCover: 'A une pochette',
     keeps: 'Gardé',
     ai: {
-      title: 'Assistant IA',
       hint: 'Laissez un assistant IA comme Claude passer en revue avec vous ce que le Docteur a trouvé. Dites-lui simplement ce que vous voulez : il explique chaque groupe et propose quoi faire, et c’est vous qui décidez.',
       helper: 'Assistant IA',
       offHint:
@@ -3973,8 +3972,6 @@ export default {
         'Activé · en attente d’un assistant · s’arrête après {minutes} min sans utilisation',
       start: 'Lancer l’assistant IA',
       stop: 'Arrêter',
-      on: 'Activé',
-      waitingBadge: '{count} à examiner',
       whoTitle: 'Quelles applis IA peuvent se connecter',
       whoCode:
         'Claude Code (dans un terminal ou l’appli de bureau Claude) sur un ordinateur qui atteint ce serveur, sur votre réseau local ou via Tailscale.',

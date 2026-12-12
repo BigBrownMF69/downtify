@@ -3867,7 +3867,6 @@ export default {
     hasCover: '커버 있음',
     keeps: '유지',
     ai: {
-      title: 'AI 도우미',
       hint: 'Claude 같은 AI 어시스턴트가 Doctor가 찾은 내용을 함께 살펴보게 하세요. 원하는 것을 쉬운 말로 알려 주면 각 그룹을 설명하고 할 일을 제안하며, 결정은 직접 합니다.',
       helper: 'AI 도우미',
       offHint:
@@ -3878,8 +3877,6 @@ export default {
         '켜짐 · 어시스턴트 연결을 기다리는 중 · {minutes}분 동안 사용하지 않으면 멈춤',
       start: 'AI 도우미 시작',
       stop: '멈추기',
-      on: '켜짐',
-      waitingBadge: '검토할 항목 {count}개',
       whoTitle: '연결할 수 있는 AI 앱',
       whoCode:
         '이 서버에 접근할 수 있는 컴퓨터(홈 네트워크 또는 Tailscale)의 Claude Code(터미널 또는 Claude 데스크톱 앱).',

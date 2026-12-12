@@ -78,6 +78,7 @@ for (const [path, tag] of Object.entries({
     'youtube-body',
   '/src/components/maintenance/sections/LowBitrateSection.vue': 'low-body',
   '/src/components/maintenance/doctor/AiHelper.vue': 'ai-helper',
+  '/src/components/maintenance/doctor/AiSuggestionCard.vue': 'suggestion',
   '/src/components/maintenance/doctor/CheckLine.vue': 'check-line',
   '/src/components/maintenance/doctor/DoctorSection.vue': 'doctor-section',
   '/src/components/maintenance/doctor/DoctorCover.vue': 'doctor-cover',
@@ -97,6 +98,7 @@ for (const [path, tag] of Object.entries({
   '/src/components/ui/UiPanelSkeleton.vue': 'skeleton',
   '/src/components/ui/UiProgress.vue': 'progress',
   '/src/components/ui/UiSegmented.vue': 'segmented',
+  '/src/components/ui/UiSwitch.vue': 'switch-stub',
   '/src/components/ui/AppIcon.vue': 'icon',
 })) {
   // The header's summary is in a badge: keep its text.
@@ -268,6 +270,9 @@ describe('the Doctor on the Maintenance page', () => {
     await router.isReady()
     expect(router.currentRoute.value.name).toBe('Maintenance')
     expect(router.currentRoute.value.hash).toBe('#doctor')
+    // ...which the page opens.
+    const model = await import('../model/maintenanceSections')
+    expect(model.openFromHash('#doctor')).toBe('doctor')
     // The other Settings sections still open Settings.
     expect(router.resolve('/settings/sources').name).toBe('Settings')
   })
@@ -312,6 +317,53 @@ describe('the Doctor on the Maintenance page', () => {
       (n) => n.props?.['data-ai-waiting'] !== undefined
     )
     expect(textOf(line)).toContain('The AI helper has 2 suggestions')
+  })
+
+  it('the Doctor body has no second "Doctor" title', async () => {
+    // The real group, which shows an h3 when given a title.
+    vi.doMock('/src/components/settings/SettingGroup.vue', async () => {
+      const { default: actual } = await vi.importActual(
+        '/src/components/settings/SettingGroup.vue'
+      )
+      const { default: source } =
+        await import('/src/components/settings/SettingGroup.vue?raw')
+      return { default: forClient(actual, source) }
+    })
+    const { default: component } =
+      await import('../components/maintenance/sections/DoctorChecks.vue')
+    const root = renderRoot(() => h(forClient(component, checksSource)))
+    await settle()
+    expect(findAll(root, (n) => n.tag === 'h3')).toEqual([])
+    expect(textOf(root)).not.toMatch(/^Doctor/)
+    // The intro stays, as a plain line.
+    expect(textOf(root)).toContain('Newer versions of Downtify')
+    vi.doMock('/src/components/settings/SettingGroup.vue', () =>
+      stubs.element('setting-group')
+    )
+  })
+
+  it('the AI helper section has no inner fold', async () => {
+    // The real helper, inside its section body.
+    vi.doMock('/src/components/maintenance/doctor/AiHelper.vue', async () => {
+      const { default: actual } = await vi.importActual(
+        '/src/components/maintenance/doctor/AiHelper.vue'
+      )
+      const { default: source } =
+        await import('/src/components/maintenance/doctor/AiHelper.vue?raw')
+      return { default: forClient(actual, source) }
+    })
+    const { default: component } =
+      await import('../components/maintenance/sections/AiHelperSection.vue')
+    const root = renderRoot(() => h(forClient(component, helperSource)))
+    await settle()
+    expect(findAll(root, (n) => n.tag === 'doctor-section')).toEqual([])
+    expect(
+      findAll(root, (n) => n.props?.['aria-expanded'] !== undefined)
+    ).toEqual([])
+    expect(textOf(root)).toContain('Let an AI assistant')
+    vi.doMock('/src/components/maintenance/doctor/AiHelper.vue', () =>
+      stubs.element('ai-helper')
+    )
   })
 
   it('closed AI helper section does not poll', async () => {

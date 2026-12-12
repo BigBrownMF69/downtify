@@ -3697,7 +3697,6 @@ export default {
     hasCover: '有封面',
     keeps: '保留',
     ai: {
-      title: 'AI 助手',
       hint: '讓 Claude 等 AI 助理和你一起檢視 Doctor 發現的問題。用平常的話告訴它你想要什麼：它會說明每一組並提出建議，由你決定。',
       helper: 'AI 助手',
       offHint:
@@ -3706,8 +3705,6 @@ export default {
       waitingForAi: '已開啟 · 正在等待助理連線 · {minutes} 分鐘沒人使用後停止',
       start: '啟動 AI 助手',
       stop: '停止',
-      on: '已開啟',
-      waitingBadge: '{count} 項待檢視',
       whoTitle: '哪些 AI 應用程式可以連線',
       whoCode:
         'Claude Code（終端機或 Claude 桌面應用程式中），所在電腦能連到這台伺服器，例如在家用網路或 Tailscale 中。',

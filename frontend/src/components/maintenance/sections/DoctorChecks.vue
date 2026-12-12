@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-8">
+  <div class="flex flex-col gap-8 p-5">
     <!-- The AI helper (its own section, further down) has suggestions -->
     <p
       v-if="aiWaiting"
@@ -14,7 +14,10 @@
       >
     </p>
 
-    <SettingGroup :title="t('doctor.title')" :description="t('doctor.intro')">
+    <!-- The section's header says "Doctor": no second title here -->
+    <p class="text-[13px] text-pretty text-muted">{{ t('doctor.intro') }}</p>
+
+    <SettingGroup>
       <SettingRow
         :label="t('doctor.checkup')"
         :description="

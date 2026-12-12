@@ -3910,7 +3910,6 @@ export default {
     hasCover: 'Tem capa',
     keeps: 'Mantido',
     ai: {
-      title: 'Assistente de IA',
       hint: 'Deixe um assistente de IA como o Claude revisar com você o que o Doctor encontrou. Diga com palavras simples o que você quer: ele explica cada grupo e sugere o que fazer, e você decide.',
       helper: 'Assistente de IA',
       offHint:
@@ -3921,8 +3920,6 @@ export default {
         'Ligado · aguardando um assistente se conectar · para após {minutes} min sem uso',
       start: 'Ligar assistente de IA',
       stop: 'Parar',
-      on: 'Ligado',
-      waitingBadge: '{count} para revisar',
       whoTitle: 'Quais apps de IA podem se conectar',
       whoCode:
         'Claude Code (no terminal ou no app de desktop do Claude) num computador que alcance este servidor, na sua rede de casa ou pelo Tailscale.',

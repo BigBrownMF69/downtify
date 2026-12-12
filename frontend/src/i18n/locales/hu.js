@@ -3924,7 +3924,6 @@ export default {
     hasCover: 'Van borítója',
     keeps: 'Megmarad',
     ai: {
-      title: 'MI-segéd',
       hint: 'Egy MI-asszisztens, például Claude, átnézheti veled, amit a Doctor talált. Mondd el egyszerűen, mit szeretnél: elmagyarázza az egyes csoportokat és javasol, a döntés a tiéd.',
       helper: 'MI-segéd',
       offHint:
@@ -3935,8 +3934,6 @@ export default {
         'Bekapcsolva · asszisztens csatlakozására vár · {minutes} perc használaton kívüli idő után leáll',
       start: 'MI-segéd indítása',
       stop: 'Leállítás',
-      on: 'Bekapcsolva',
-      waitingBadge: '{count} átnézendő',
       whoTitle: 'Mely MI-alkalmazások csatlakozhatnak',
       whoCode:
         'A Claude Code (terminálban vagy a Claude asztali alkalmazásban) olyan gépen, amely eléri ezt a szervert, az otthoni hálózaton vagy Tailscale-en.',

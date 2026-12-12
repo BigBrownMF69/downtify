@@ -6,11 +6,6 @@
 let changes = 0
 const listeners = new Set()
 
-/** How many times the Doctor's findings were changed from elsewhere. */
-export function doctorChanges() {
-  return changes
-}
-
 /** Something outside the Doctor changed what it found. */
 export function doctorChanged() {
   changes += 1

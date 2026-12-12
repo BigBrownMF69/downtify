@@ -1,11 +1,9 @@
 <template>
-  <DoctorSection
-    id="ai"
-    :title="t('doctor.ai.title')"
-    :description="t('doctor.ai.hint')"
-    :status="badge.text"
-    :status-tone="badge.tone"
-  >
+  <!-- The Maintenance section's header says "AI helper" and Running -->
+  <div class="flex flex-col divide-y divide-line">
+    <p class="px-5 py-4 text-[13px] text-pretty text-muted">
+      {{ t('doctor.ai.hint') }}
+    </p>
     <SettingRow :label="t('doctor.ai.helper')" :description="runningText">
       <UiButton
         :variant="status.running ? 'secondary' : 'primary'"
@@ -42,8 +40,7 @@
         <div class="flex flex-col gap-1">
           <pre
             class="max-h-60 overflow-auto rounded-control bg-surface-2 px-3 py-2 font-mono text-[12px] break-all whitespace-pre-wrap text-fg"
-            >{{ snippet }}</pre
-          >
+            >{{ snippet }}</pre>
           <div>
             <UiButton size="sm" icon="copy" @click="copy(snippet)">
               {{ t('doctor.ai.copy') }}
@@ -58,8 +55,7 @@
         <p class="text-fg-3">{{ t('doctor.ai.firstHint') }}</p>
         <pre
           class="rounded-control bg-surface-2 px-3 py-2 font-sans text-[13px] whitespace-pre-wrap text-fg"
-          >{{ t('doctor.ai.firstMessage') }}</pre
-        >
+          >{{ t('doctor.ai.firstMessage') }}</pre>
         <div>
           <UiButton
             size="sm"
@@ -140,7 +136,7 @@
         {{ t('doctor.ai.clear') }}
       </UiButton>
     </div>
-  </DoctorSection>
+  </div>
 </template>
 
 <script setup>
@@ -155,7 +151,6 @@ import UiButton from '/src/components/ui/UiButton.vue'
 import UiSegmented from '/src/components/ui/UiSegmented.vue'
 import UiSwitch from '/src/components/ui/UiSwitch.vue'
 import SettingRow from '/src/components/settings/SettingRow.vue'
-import DoctorSection from './DoctorSection.vue'
 import AiSuggestionCard from './AiSuggestionCard.vue'
 
 const props = defineProps({
@@ -176,9 +171,6 @@ const client = ref('code')
 let timer = 0
 
 const suggestions = computed(() => status.value.suggestions || [])
-const waiting = computed(() =>
-  suggestions.value.filter((s) => s.state === 'waiting')
-)
 // Each kind of suggestion and the Doctor section whose findings it
 // acts on (a repair elsewhere can put that section out of date).
 const SECTIONS = [
@@ -203,16 +195,6 @@ const sections = computed(() =>
 const finished = computed(() =>
   suggestions.value.filter((s) => ['applied', 'failed'].includes(s.state))
 )
-
-const badge = computed(() => {
-  if (waiting.value.length)
-    return {
-      text: t('doctor.ai.waitingBadge', { count: waiting.value.length }),
-      tone: 'accent',
-    }
-  if (status.value.running) return { text: t('doctor.ai.on'), tone: 'accent' }
-  return { text: '', tone: 'neutral' }
-})
 
 const runningText = computed(() => {
   const s = status.value

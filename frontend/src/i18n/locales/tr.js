@@ -3892,7 +3892,6 @@ export default {
     hasCover: 'Kapağı var',
     keeps: 'Korunur',
     ai: {
-      title: 'Yapay zekâ yardımcısı',
       hint: 'Claude gibi bir yapay zekâ asistanı, Doctor’ın bulduklarını seninle birlikte gözden geçirsin. Ne istediğini sade sözlerle söyle: her grubu açıklar ve ne yapılacağını önerir, kararı sen verirsin.',
       helper: 'Yapay zekâ yardımcısı',
       offHint:
@@ -3902,8 +3901,6 @@ export default {
         'Açık · bir asistanın bağlanması bekleniyor · {minutes} dk kullanılmazsa durur',
       start: 'Yapay zekâ yardımcısını başlat',
       stop: 'Durdur',
-      on: 'Açık',
-      waitingBadge: 'İncelenecek {count}',
       whoTitle: 'Hangi yapay zekâ uygulamaları bağlanabilir',
       whoCode:
         'Bu sunucuya ulaşabilen bir bilgisayardaki Claude Code (terminalde veya Claude masaüstü uygulamasında): ev ağında ya da Tailscale ile.',

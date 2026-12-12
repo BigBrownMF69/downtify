@@ -3937,7 +3937,6 @@ export default {
     hasCover: 'Ha una copertina',
     keeps: 'Mantenuta',
     ai: {
-      title: 'Assistente IA',
       hint: 'Lascia che un assistente IA come Claude esamini con te i risultati della Diagnostica. Digli a parole tue cosa vuoi: spiega ogni gruppo e suggerisce cosa fare, e tu decidi.',
       helper: 'Assistente IA',
       offHint:
@@ -3948,8 +3947,6 @@ export default {
         'Attivo · in attesa che si connetta un assistente · si ferma dopo {minutes} min di inattività',
       start: 'Avvia l’assistente IA',
       stop: 'Interrompi',
-      on: 'Attivo',
-      waitingBadge: '{count} da esaminare',
       whoTitle: 'Quali app IA possono connettersi',
       whoCode:
         'Claude Code (in un terminale o nell’app desktop di Claude) su un computer che può raggiungere questo server, nella tua rete di casa o tramite Tailscale.',

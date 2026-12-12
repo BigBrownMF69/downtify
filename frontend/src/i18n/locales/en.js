@@ -3835,7 +3835,6 @@ export default {
     hasCover: 'Has a cover',
     keeps: 'Kept',
     ai: {
-      title: 'AI helper',
       hint: 'Let an AI assistant such as Claude go through the Doctor’s findings with you. Tell it in plain words what you want: it explains each group and suggests what to do, and you decide.',
       helper: 'AI helper',
       offHint:
@@ -3846,8 +3845,6 @@ export default {
         'On · waiting for an assistant to connect · stops after {minutes} min without use',
       start: 'Start AI helper',
       stop: 'Stop',
-      on: 'On',
-      waitingBadge: '{count} to review',
       whoTitle: 'Which AI apps can connect',
       whoCode:
         'Claude Code (in a terminal or the Claude desktop app) on a computer that can reach this server, on your home network or Tailscale.',

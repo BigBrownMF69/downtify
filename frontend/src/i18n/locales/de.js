@@ -3983,7 +3983,6 @@ export default {
     hasCover: 'Hat ein Cover',
     keeps: 'Bleibt',
     ai: {
-      title: 'KI-Helfer',
       hint: 'Lass einen KI-Assistenten wie Claude die Funde des Doctors mit dir durchgehen. Sag ihm in einfachen Worten, was du willst: Er erklärt jede Gruppe und schlägt vor, was zu tun ist, und du entscheidest.',
       helper: 'KI-Helfer',
       offHint:
@@ -3994,8 +3993,6 @@ export default {
         'An · wartet auf einen Assistenten · stoppt nach {minutes} Min. ohne Nutzung',
       start: 'KI-Helfer starten',
       stop: 'Stoppen',
-      on: 'An',
-      waitingBadge: '{count} zu prüfen',
       whoTitle: 'Welche KI-Apps sich verbinden können',
       whoCode:
         'Claude Code (im Terminal oder in der Claude-Desktop-App) auf einem Computer, der diesen Server erreicht, im Heimnetz oder über Tailscale.',
