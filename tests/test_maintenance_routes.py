@@ -475,6 +475,8 @@ def test_the_same_doctor_job_waiting_answers_with_its_waiting_run(
 def test_a_second_thorough_broken_scan_joins_the_waiting_one(
     client, rig, monkeypatch
 ):
+    # A thorough scan needs ffmpeg, which a test machine may not have.
+    monkeypatch.setattr(doctor_routes.downloader, 'can_decode_check', lambda: True)
     _slot_held()
     first = client.post('/api/doctor/broken/scan', json={'thorough': False})
     _assert_waits(first, rig, 'doctor_broken')
