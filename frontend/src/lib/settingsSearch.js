@@ -288,6 +288,59 @@ function visible(el) {
 }
 
 /**
+ * Which jump to a setting is the current one, for one copy of the
+ * Settings page: `start()` begins a jump and returns whether it is still
+ * the newest; `leave()` is called when this copy unmounts. Leaving doesn't
+ * end a jump: a search pick in another section mounts a new copy of the
+ * page, and the old copy's jump finds the row there (it looks only inside
+ * `[data-settings-section]`, which is only on Settings).
+ */
+export function jumpState() {
+  let finding = 0
+  let leaving = false
+  return {
+    start() {
+      const run = ++finding
+      return () => run === finding
+    },
+    leave() {
+      leaving = true
+    },
+    get leaving() {
+      return leaving
+    },
+  }
+}
+
+/**
+ * A search result: scrolls to the row `find()` returns and lights it up,
+ * waiting for it up to 4 s while `stillCurrent()`. A new section mounts
+ * the whole page again, and parts of it swap in once their data has
+ * loaded: until things settle, a lit-up row can be replaced by a fresh
+ * copy, so the light follows it.
+ */
+export async function followSettingTarget(find, stillCurrent) {
+  let target = null
+  let litAt = 0
+  const started = Date.now()
+  while (stillCurrent() && Date.now() - started < 4000) {
+    if (!target?.isConnected) {
+      target = find()
+      if (target) {
+        const lit = target
+        lit.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        lit.classList.add('setting-found')
+        setTimeout(() => lit.classList.remove('setting-found'), 2000)
+        litAt = Date.now()
+      }
+    } else if (Date.now() - litAt > 1500) {
+      return
+    }
+    await new Promise((resolve) => setTimeout(resolve, 80))
+  }
+}
+
+/**
  * A link to one setting (#artist-photos): waits for the row with that id
  * (its section loads its data first), then scrolls to it and lights it up
  * like a search result. Gives up after 4 s, and as soon as `stillHere()`

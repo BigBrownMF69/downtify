@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
+  followSettingTarget,
+  jumpState,
   normalize,
   parseSettingsSources,
   scrollToAnchor,
@@ -207,5 +209,69 @@ describe('scrollToAnchor', () => {
     expect(await done).toBe(false)
     expect(doctor.scrollIntoView).not.toHaveBeenCalled()
     expect(doctor.classes.has('setting-found')).toBe(false)
+  })
+})
+
+describe('a search pick in another section', () => {
+  afterEach(() => vi.useRealTimers())
+
+  function row() {
+    const classes = new Set()
+    return {
+      isConnected: true,
+      scrollIntoView: vi.fn(),
+      classList: {
+        add: (c) => classes.add(c),
+        remove: (c) => classes.delete(c),
+      },
+      classes,
+    }
+  }
+
+  it('goes on after the old page unmounts, then lights up the row', async () => {
+    vi.useFakeTimers()
+    // From General, "Automatically get artist photos": the jump starts on
+    // the General page, which unmounts when Downloads & files mounts.
+    const general = jumpState()
+    const current = general.start()
+    general.leave()
+    expect(current()).toBe(true)
+    let artistPhotos = null
+    const done = followSettingTarget(() => artistPhotos, current)
+    await vi.advanceTimersByTimeAsync(300)
+    // The new section is there now.
+    artistPhotos = row()
+    await vi.advanceTimersByTimeAsync(2000)
+    await done
+    expect(artistPhotos.scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(artistPhotos.classes.has('setting-found')).toBe(true)
+  })
+
+  it('a newer pick takes over from an older one', async () => {
+    const jumps = jumpState()
+    const first = jumps.start()
+    const second = jumps.start()
+    expect(first()).toBe(false)
+    expect(second()).toBe(true)
+  })
+
+  it('follows a row that is replaced by a fresh copy', async () => {
+    vi.useFakeTimers()
+    const old = row()
+    let shown = old
+    const done = followSettingTarget(
+      () => shown,
+      () => true
+    )
+    await vi.advanceTimersByTimeAsync(100)
+    expect(old.scrollIntoView).toHaveBeenCalledTimes(1)
+    old.isConnected = false
+    const fresh = row()
+    shown = fresh
+    await vi.advanceTimersByTimeAsync(100)
+    expect(fresh.scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(fresh.classes.has('setting-found')).toBe(true)
+    await vi.advanceTimersByTimeAsync(3000)
+    await done
   })
 })
