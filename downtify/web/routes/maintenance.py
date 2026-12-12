@@ -26,6 +26,7 @@ from loguru import logger
 from pydantic import BaseModel
 
 from downtify.core import paths
+from downtify.discovery import artist_art_sharpen
 from downtify.integrations import notifications
 from downtify.library.catalog import list_library_entries
 from downtify.maintenance import coordinator as coordinator_module
@@ -37,12 +38,11 @@ from downtify.maintenance.coordinator import (
     _matching_kind,
 )
 from downtify.maintenance.memory import MemoryReading, recommend_limit
-from downtify.discovery import artist_art_sharpen
 from downtify.services import state as app_state
 from downtify.upgrade import store as upgrade_store
 from downtify.web.admin_access import admin_user
-from downtify.web.routes import doctor as doctor_routes
 from downtify.web.routes import artists as _artists_routes  # noqa: F401
+from downtify.web.routes import doctor as doctor_routes
 from downtify.web.routes import library_tools as library_tools_routes
 from downtify.web.routes import navidrome_ratings as ratings_routes
 from downtify.web.routes import notifications as notifications_routes
