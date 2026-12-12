@@ -2600,7 +2600,7 @@ def test_moved_jobs_point_to_their_section(client, rig):
             'section': section,
         }, kind
     # The others have no section.
-    assert kinds['doctor_health']['section'] == ''
+    assert not kinds['doctor_health']['section']
     startable = {
         r['kind']: r
         for r in client.get('/api/maintenance').json()['startable']
@@ -2608,7 +2608,7 @@ def test_moved_jobs_point_to_their_section(client, rig):
     for kind, section in SECTIONS.items():
         assert startable[kind]['screen'] == 'Maintenance', kind
         assert startable[kind]['section'] == section, kind
-    assert startable['loudness']['section'] == ''
+    assert not startable['loudness']['section']
     assert maintenance_routes._SCREENS['youtube_upgrade'] == 'Maintenance'
 
 
@@ -2625,8 +2625,8 @@ def test_every_view_row_has_a_section(client, rig, monkeypatch):
     body = client.get('/api/maintenance').json()
     by_kind = {r['kind']: r for r in body['running']}
     # Not a board job: no section.
-    assert by_kind['wanted']['section'] == ''
-    assert by_kind['doctor_formats']['section'] == ''
+    assert not by_kind['wanted']['section']
+    assert not by_kind['doctor_formats']['section']
     (wait,) = body['waiting']
     assert wait['section'] == 'library-upgrade'
 
@@ -2686,7 +2686,7 @@ def test_section_counts_are_kept_a_few_seconds(client, rig, monkeypatch):
     calls = []
 
     class Store:
-        def counts(self):
+        def counts(self):  # noqa: PLR6301
             calls.append('counts')
             return {'failed': 5, 'upgraded': 1}
 
